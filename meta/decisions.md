@@ -1,0 +1,48 @@
+# Decision log
+
+Newest entries go at the bottom. Format: date, decision, reason, alternatives considered.
+
+## 2026-12-22: Build a new site (v3) instead of updating v2
+- **Reason:** v2's content is out of date (it still shows Vincit as the current employer and has no
+  Finnair entry). Its design is dated, and its hosting is moving off Vercel.
+- **Carry over from v2:** the domain `joonashiltunen.fi`, the side projects, the GitHub and LinkedIn links,
+  and the idea of keeping all content in one typed data source.
+
+## 2026-12-22: Host on Cloudflare Workers
+- **Reason:** the owner's choice. Edge features (colo badge, cached live flight data) suit Workers well.
+
+## 2026-12-22: Use Astro
+- **Reason:** static-first output for the best SEO and performance, islands for the interactive parts,
+  and a first-class Cloudflare adapter.
+- **Alternatives:** Next.js through OpenNext on Workers (familiar from v2, but heavier, with a fragile
+  adapter layer); a Vite + React SPA (weak SEO).
+
+## 2026-12-22: Aviation visual theme
+- **Reason:** it is personal. The owner works in airline payments, has aviation as a hobby, and has a
+  flight-randomizer side project.
+- **Constraint:** generic aviation imagery only, with no airline branding.
+- **Alternatives considered:** a terminal UI (kept as a hidden extra), a bento grid, a 3D globe (parked).
+
+## 2026-12-22: No visitor counter
+- **Reason:** the owner does not want it.
+
+## 2026-12-22: CV PDF generator undecided
+- **Reason:** the owner is unsure. It stays `maybe` in vision.md.
+
+## 2026-12-22: Permanent staging and production environments
+- `main` deploys to `staging.jontzi.com`. The `prod` branch deploys to `jontzi.com`,
+  `joonashiltunen.fi` and `joonashiltunen.com`.
+- Staging stays after launch and is the place to check every change before release.
+- **Reason:** the owner's choice. It gives a safe preview before anything reaches production.
+- **Consequence:** staging must be `noindex`, and production needs one canonical host with 301 redirects
+  from the other domains, so search engines see no duplicate content.
+
+## 2026-12-22: Canonical domain is joonashiltunen.fi
+- `jontzi.com`, `joonashiltunen.com` and every `www.` variant 301-redirect to `https://joonashiltunen.fi`,
+  keeping the path.
+- **Reason:** it holds v2's existing search ranking, so it is the strongest choice for SEO.
+
+## 2026-12-22: Cloudflare Web Analytics only, no cookies
+- **Reason:** the owner's choice. It is privacy-friendly, needs no cookie banner, and it is already on the
+  hosting platform.
+- **Rule:** add nothing to the site that sets cookies.
