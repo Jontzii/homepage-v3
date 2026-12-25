@@ -41,7 +41,7 @@ homepage-v3/
 ├── cloudflare.config.ts      # Worker name, domains and assets per environment
 ├── .github/workflows/ci.yml  # QA and build, no deploy
 ├── public/                   # favicon, _headers, _redirects, og.png
-├── scripts/og-image.html     # source of og.png
+├── scripts/                  # sources of og.png and the favicons
 └── src/
     ├── assets/               # images processed at build time
     ├── content/              # YAML: experience, projects, education, certifications
@@ -77,7 +77,7 @@ homepage-v3/
 
 - Static HTML for all content, semantic landmarks, one `<h1>`, and logical heading order.
 - `<title>`, meta description and canonical URL on every page. `lang="en"`.
-- JSON-LD `Person` schema: name, jobTitle, worksFor, alumniOf, sameAs (GitHub, LinkedIn), url.
+- JSON-LD: `WebSite`, `ProfilePage` and `Person` (with photo, nickname, employer, topics and `sameAs` links).
 - `@astrojs/sitemap` and `robots.txt`.
 - Open Graph and Twitter cards. The OG image is a static file, `public/og.png`. Its source is
   `scripts/og-image.html`, which says how to render it again. Update it when the job or the board changes.

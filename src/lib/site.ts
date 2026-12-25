@@ -1,5 +1,6 @@
 export const person = {
   name: 'Joonas Hiltunen',
+  nickname: 'Jontzi',
   jobTitle: 'Software Engineer',
   employer: 'Finnair',
   location: 'Helsinki, Finland',

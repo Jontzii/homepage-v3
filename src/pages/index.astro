@@ -1,5 +1,7 @@
 ---
+import { getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import profilePhoto from '../assets/profile.jpg';
 import SectionHeading from '../components/SectionHeading.astro';
 import DeparturesBoard from '../components/board/DeparturesBoard.astro';
 import BoardingPass from '../components/boardingpass/BoardingPass.astro';
@@ -18,18 +20,55 @@ const education = await getCollection('education');
 const certifications = await getCollection('certifications');
 
 const headline = `${person.jobTitle} at ${person.employer}`;
-const description = `${person.name} is a software engineer in Helsinki, working on airline payments at ${person.employer}.`;
+const description = `${person.name} is a software engineer in Helsinki, working on airline payments at ${person.employer}. Experience, projects and contact details.`;
 
+const photo = await getImage({ src: profilePhoto, width: 800, format: 'jpg' });
+const siteUrl = new URL('/', Astro.site).href;
+const personId = `${siteUrl}#person`;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: person.name,
-  jobTitle: person.jobTitle,
-  url: Astro.site?.href,
-  worksFor: { '@type': 'Organization', name: person.employer },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Tampere University' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Helsinki', addressCountry: 'FI' },
-  sameAs: [person.github, person.linkedin],
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: person.name,
+      inLanguage: 'en',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}#page`,
+      url: siteUrl,
+      name: `${person.name} | ${headline}`,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${siteUrl}#website` },
+      mainEntity: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: person.name,
+      alternateName: person.nickname,
+      url: siteUrl,
+      image: new URL(photo.src, Astro.site).href,
+      jobTitle: person.jobTitle,
+      worksFor: { '@type': 'Organization', name: person.employer },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Tampere University' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Helsinki', addressCountry: 'FI' },
+      knowsLanguage: ['fi', 'en'],
+      knowsAbout: [
+        'Payment systems',
+        'Airline payments',
+        'Aviation',
+        'Software engineering',
+        'Cloud computing',
+        'E-commerce',
+      ],
+      sameAs: [person.github, person.linkedin],
+    },
+  ],
 };
 ---
 

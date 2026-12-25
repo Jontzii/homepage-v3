@@ -43,7 +43,11 @@
 - [ ] 301 redirects to `joonashiltunen.fi` from `www.joonashiltunen.fi`, `jontzi.com`, `www.jontzi.com`,
   `joonashiltunen.com` and `www.joonashiltunen.com`
 - [ ] Switch the DNS records from Vercel to the Worker (the zones are already on Cloudflare)
-- [x] Redirect v2's `/resume.pdf` to the home page (`public/_redirects`)
+- [x] Redirect v2's `/resume.pdf` to the home page and `/sitemap.xml` to the new sitemap (`public/_redirects`)
+- [x] Favicon: a split-flap "J" tile (sources in `scripts/favicon/`)
+- [ ] `www.joonashiltunen.fi` did not respond on 2026-12-25. It needs a DNS record and a redirect
+- [ ] Google Search Console: verify the domain, submit `sitemap-index.xml`, request indexing (owner)
+- [ ] Check that Cloudflare's bot settings do not block wanted crawlers (owner)
 - [ ] Retire v2 (archive the repo, remove the Vercel project)
 
 ## Phase 5: Stories (after launch)
