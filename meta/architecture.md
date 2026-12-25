@@ -98,7 +98,9 @@ homepage-v3/
 
 ### Flight-path timeline
 - Built: a line and a plane marker over the static timeline, driven only by CSS (`view-timeline` on
-  `.route`). The plane stays at mid-screen while the route scrolls past it.
+  `.route`). The plane stays 180px from the top of the
+  screen while the route scrolls past, and the links to a job land with its waypoint under the plane. If the
+  header or heading sizes change, check that they still line up.
 - Browsers without scroll-driven animations, and visitors with reduced motion, get the plain timeline.
 
 ### Edge badge ("served from HEL")

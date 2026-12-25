@@ -13,7 +13,7 @@ interface Props {
   <div class="route-line bg-amber absolute top-4 bottom-0 left-2 w-0.5" aria-hidden="true"></div>
   <ol class="ml-2.5">
     {Astro.props.experience.map(({ id, data }) => (
-      <li id={id} class="relative pb-16 pl-7 last:pb-0 sm:pl-10">
+      <li id={id} class="relative scroll-mt-41 pb-16 pl-7 last:pb-0 sm:pl-10">
         <span
           aria-hidden="true"
           class:list={[
@@ -93,8 +93,11 @@ interface Props {
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: --route;
-        /* From the top of the route at mid-screen to its end at mid-screen. */
-        animation-range: cover 50vh cover calc(100% - 50vh);
+        /*
+         * The plane stays 180px below the top of the screen. The Experience link, and the links from
+         * the departures board (scroll-mt-41 above), bring a waypoint to that same height.
+         */
+        animation-range: exit-crossing -164px exit-crossing calc(100% - 180px);
       }
 
       .route-line {
