@@ -59,7 +59,7 @@ The home page scrolls as one "flight". Each section works on its own with stable
 | Idea | Status | Notes |
 |---|---|---|
 | Split-flap departures board hero | accepted | The signature element. Build it as a progressive enhancement over static text. |
-| Scroll-driven flight-path timeline for experience | accepted | Experimental: the owner is sceptical but likes the idea. Prototype it on staging over a finished static timeline, and drop it if it does not look good. |
+| Scroll-driven flight-path timeline for experience | accepted | Built and kept (2026-12-25). A plane and line over a static timeline. |
 | Boarding-pass project cards | accepted | |
 | "Served to you from HEL" edge badge | accepted | In the footer at launch. Shows the Cloudflare data centre (colo) that served the request. Optional client-measured latency. |
 | Live flights near Helsinki (HEL) | accepted (after launch) | Worker route that fetches OpenSky Network data, cached for about 60 s. See architecture.md. |

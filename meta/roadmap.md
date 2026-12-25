@@ -31,8 +31,7 @@
 
 ## Phase 3: Motion and polish
 - [x] Split-flap animation (reduced-motion safe)
-- [ ] Scroll-driven flight path: prototype on staging, then the owner decides whether to keep it. Not a launch
-  blocker.
+- [x] Scroll-driven flight path (the owner kept it, 2026-12-25)
 - [ ] Boarding-pass hover effect (a flip or tear can come after launch)
 - [ ] `/api/edge` and the colo badge in the footer
 - [ ] OG image generated at build time

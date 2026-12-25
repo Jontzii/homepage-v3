@@ -47,7 +47,7 @@ homepage-v3/
     ├── components/
     │   ├── seo/Head.astro    # title, meta, canonical, Open Graph, JSON-LD
     │   ├── board/            # departures board and its split-flap animation
-    │   ├── flightpath/       # experience timeline (static, the flight path is planned)
+    │   ├── flightpath/       # experience timeline and flight path
     │   ├── boardingpass/     # project cards
     │   ├── logbook/          # education and certifications
     │   └── contact/          # crew ID card with the photo
@@ -94,8 +94,9 @@ homepage-v3/
 - To test it in headless Chrome, use real time. `--virtual-time-budget` never finishes the animation.
 
 ### Flight-path timeline
-- An SVG path with `stroke-dashoffset` driven by CSS `animation-timeline: view()` / `scroll()`. Browsers
-  without support show the full path.
+- Built: a line and a plane marker over the static timeline, driven only by CSS (`view-timeline` on
+  `.route`). The plane stays at mid-screen while the route scrolls past it.
+- Browsers without scroll-driven animations, and visitors with reduced motion, get the plain timeline.
 
 ### Edge badge ("served from HEL")
 - The Worker reads `request.cf.colo` (an IATA airport code, which fits the theme).
