@@ -102,6 +102,7 @@ homepage-v3/
   `.route`). The plane stays 180px from the top of the
   screen while the route scrolls past, and the links to a job land with its waypoint under the plane. If the
   header or heading sizes change, check that they still line up.
+- Waypoints are hollow and grey until the plane passes, then solid yellow. The change happens under the plane.
 - Browsers without scroll-driven animations, and visitors with reduced motion, get the plain timeline.
 
 ### Edge badge ("served from HEL")

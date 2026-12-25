@@ -17,7 +17,7 @@ interface Props {
         <span
           aria-hidden="true"
           class:list={[
-            'border-amber absolute top-2 -left-[9px] size-4 rounded-full border-2',
+            'route-stop border-amber absolute top-2 -left-[9px] size-4 rounded-full border-2',
             data.roles[0]?.end ? 'bg-night' : 'bg-amber',
           ]}
         />
@@ -100,6 +100,18 @@ interface Props {
         animation-range: exit-crossing -164px exit-crossing calc(100% - 180px);
       }
 
+      /*
+       * A waypoint fills in while the plane covers it: from 8px before its centre reaches the plane to
+       * 8px after.
+       */
+      .route-stop {
+        animation-name: visit;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: exit-crossing -180px exit-crossing -164px;
+      }
+
       .route-line {
         transform-origin: top;
         animation-name: draw;
@@ -108,6 +120,18 @@ interface Props {
       .route-plane {
         animation-name: fly;
       }
+    }
+  }
+
+  @keyframes visit {
+    from {
+      border-color: var(--color-line);
+      background-color: var(--color-night);
+    }
+
+    to {
+      border-color: var(--color-amber);
+      background-color: var(--color-amber);
     }
   }
 
