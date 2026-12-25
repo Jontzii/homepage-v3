@@ -2,6 +2,7 @@
 import type { ComponentProps } from 'astro/types';
 import { Font } from 'astro:assets';
 import SiteHeader from '../components/SiteHeader.astro';
+import EdgeBadge from '../components/edge/EdgeBadge.astro';
 import Head from '../components/seo/Head.astro';
 import { person } from '../lib/site';
 import '../styles/global.css';
@@ -29,9 +30,12 @@ type Props = ComponentProps<typeof Head>;
       <slot />
     </main>
     <footer class="border-line text-muted border-t">
-      <p class="mx-auto max-w-5xl px-4 py-8 text-sm sm:px-6">
-        {person.name}, {person.location}
-      </p>
+      <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-x-8 gap-y-2 px-4 py-8 text-sm sm:px-6">
+        <p>
+          {person.name}, {person.location}
+        </p>
+        <EdgeBadge />
+      </div>
     </footer>
   </body>
 </html>

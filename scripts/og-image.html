@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  Source of public/og.png (1200 x 630). After a change, render it again with headless Chrome:
+  chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png scripts/og-image.html
+-->
+<html lang="en">
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/b612-mono/latin-400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/b612-mono/latin-700.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/latin-400.css" />
+  <style>
+    body {
+      box-sizing: border-box;
+      width: 1200px;
+      height: 630px;
+      margin: 0;
+      padding: 70px 72px;
+      background: #1a1b1d;
+      color: #f0f0ee;
+      font-family: Inter;
+    }
+    h1 {
+      margin: 0;
+      font: 700 88px/1 'B612 Mono';
+    }
+    p {
+      margin: 24px 0 56px;
+      font-size: 40px;
+    }
+    .board {
+      padding: 28px 32px;
+      border: 2px solid #3d4044;
+      border-radius: 14px;
+      background: #111213;
+      font: 400 33px/1 'B612 Mono';
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .row + .row {
+      margin-top: 12px;
+    }
+    .field {
+      display: flex;
+      gap: 3px;
+    }
+    .field span {
+      width: 29px;
+      padding: 10px 0;
+      background: linear-gradient(#111213, #111213) 0 50% / 100% 1px no-repeat #26282b;
+      text-align: center;
+    }
+    .amber {
+      color: #ffc233;
+    }
+    .bold {
+      font-weight: 700;
+    }
+    .muted {
+      color: #b1b3b5;
+    }
+  </style>
+  <h1>Joonas Hiltunen</h1>
+  <p>Software Engineer at Finnair</p>
+  <div class="board"></div>
+  <script>
+    const rows = [
+      ['2026', 'FINNAIR', 'NOW BOARDING', 'amber'],
+      ['2022', 'VINCIT', 'DEPARTED', 'muted'],
+      ['2019', 'NOMICAM', 'DEPARTED', 'muted'],
+    ];
+    const field = (text, length, style) =>
+      `<div class="field ${style}">${[...text.padEnd(length)].map((c) => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>`;
+    document.querySelector('.board').innerHTML = rows
+      .map(
+        ([year, company, status, style]) =>
+          `<div class="row">${field(year, 4, '')}${field(company, 9, 'amber bold')}${field(status, 13, style)}</div>`,
+      )
+      .join('');
+  </script>
+</html>

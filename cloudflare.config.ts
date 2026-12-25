@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
       domains: isStaging ? ['staging.jontzi.com'] : [],
       workersDev: false,
       previewUrls: false,
-      assets: { notFoundHandling: '404-page' },
+      assets: { notFoundHandling: '404-page', runWorkerFirst: ['/api/*'] },
     },
   };
 });

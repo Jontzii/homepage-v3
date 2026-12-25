@@ -32,10 +32,11 @@
 ## Phase 3: Motion and polish
 - [x] Split-flap animation (reduced-motion safe)
 - [x] Scroll-driven flight path (the owner kept it, 2026-12-25)
-- [ ] Boarding-pass hover effect (a flip or tear can come after launch)
-- [ ] `/api/edge` and the colo badge in the footer
-- [ ] OG image generated at build time
-- [ ] Lighthouse 100 pass
+- [x] Boarding-pass hover effect (a flip or tear can come after launch)
+- [x] `/api/edge` and the colo badge in the footer
+- [x] OG image (a static file, rendered from `scripts/og-image.html`)
+- [x] Lighthouse 100 in every category, mobile and desktop (local production build, 2026-12-25). Repeat it on the
+  live site.
 
 ## Phase 4: Launch
 - [ ] Production custom domains in `cloudflare.config.ts`: `jontzi.com`, `joonashiltunen.fi`, `joonashiltunen.com`

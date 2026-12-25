@@ -85,3 +85,6 @@ Newest entries go at the bottom. Format: date, decision, reason, alternatives co
 - **Reason:** the owner likes the yellow and chose charcoal from a side-by-side comparison.
 - **Alternatives:** blue-tinted near-black (the owner did not like it), deep green, slate. Navy was left out
   because it is too close to the employer's brand colours.
+
+## 2026-12-25: Static OG image instead of generating it at build time
+- **Reason:** it changes only when the job changes, so a build-time generator would add dependencies for little.

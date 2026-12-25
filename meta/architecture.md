@@ -1,6 +1,7 @@
 # Architecture
 
-Status: **foundation built** (2026-12-25). The static home page is built. The only client JavaScript is the board animation. Nothing is deployed yet. Parts that do not exist yet are marked as planned.
+Status: **foundation built** (2026-12-25). The static home page is built. The only client JavaScript is the board animation
+and the edge badge. Nothing is deployed yet. Parts that do not exist yet are marked as planned.
 
 ## Stack
 
@@ -22,8 +23,8 @@ Status: **foundation built** (2026-12-25). The static home page is built. The on
 
 - **Every page is prerendered** (static HTML at build time). This is the main SEO guarantee.
 - **On-demand routes** (`export const prerender = false`) exist only for live data:
-  - `GET /api/edge`: returns `{ colo, country? }` from the request's `cf` object. Return no personal data.
-  - `GET /api/flights`: returns the aircraft near HEL, in a trimmed form.
+  - `GET /api/edge`: returns `{ colo }` from the request's `cf` object, and nothing about the visitor. Built.
+  - `GET /api/flights`: returns the aircraft near HEL, in a trimmed form. Planned.
 - The page loads live widgets on the client after load, or as Astro server islands. A widget that fails
   shows a quiet fallback and never breaks the page.
 
@@ -39,7 +40,8 @@ homepage-v3/
 ├── astro.config.mjs          # site URL, adapter, sitemap, fonts
 ├── cloudflare.config.ts      # Worker name, domains and assets per environment
 ├── .github/workflows/ci.yml  # QA and build, no deploy
-├── public/                   # favicon, _headers
+├── public/                   # favicon, _headers, og.png
+├── scripts/og-image.html     # source of og.png
 └── src/
     ├── assets/               # images processed at build time
     ├── content/              # YAML: experience, projects, education, certifications
@@ -49,6 +51,7 @@ homepage-v3/
     │   ├── board/            # departures board and its split-flap animation
     │   ├── flightpath/       # experience timeline and flight path
     │   ├── boardingpass/     # project cards
+    │   ├── edge/             # "Served to you from HEL" badge
     │   ├── logbook/          # education and certifications
     │   └── contact/          # crew ID card with the photo
     ├── layouts/Base.astro
@@ -57,7 +60,7 @@ homepage-v3/
     │   ├── index.astro
     │   ├── 404.astro
     │   ├── robots.txt.ts     # differs per environment
-    │   ├── api/              # planned: on-demand Worker routes
+    │   ├── api/edge.ts       # on-demand Worker route
     │   ├── work/[slug].astro, projects/[slug].astro, live.astro   # planned, after launch
     └── styles/global.css     # Tailwind v4 @theme tokens and the `flaps` utility
 ```
@@ -76,8 +79,8 @@ homepage-v3/
 - `<title>`, meta description and canonical URL on every page. `lang="en"`.
 - JSON-LD `Person` schema: name, jobTitle, worksFor, alumniOf, sameAs (GitHub, LinkedIn), url.
 - `@astrojs/sitemap` and `robots.txt`.
-- Open Graph and Twitter cards. Generate the OG image at build time (for example Satori → PNG) in the
-  boarding-pass style.
+- Open Graph and Twitter cards. The OG image is a static file, `public/og.png`. Its source is
+  `scripts/og-image.html`, which says how to render it again. Update it when the job or the board changes.
 - Performance budget: Lighthouse 100 on every category. LCP comes from text, not an animation. Self-hosted
   fonts with `font-display: swap`. Optimised images through `astro:assets`.
 - One canonical production host. The other domains 301-redirect to it, and staging is `noindex` (see

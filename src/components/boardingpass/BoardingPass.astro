@@ -9,15 +9,15 @@ const { data } = Astro.props.project;
 const retired = data.status === 'retired';
 ---
 
-<article class="bg-card text-card-ink relative flex flex-col overflow-hidden rounded-xl">
-  <div class="flex-1 p-6">
+<article class="pass text-card-ink flex flex-col">
+  <div class="pass-body bg-card flex-1 rounded-t-xl p-6">
     <p class="text-card-muted text-sm">Boarding pass</p>
     <h3 class="mt-1 font-mono text-2xl font-bold">{data.name}</h3>
     <p class="mt-3 leading-relaxed">{data.summary}</p>
     <h4 class="text-card-muted mt-5 text-sm">Built with</h4>
     <p class="mt-1">{data.stack.join(', ')}</p>
   </div>
-  <div class="pass-stub flex min-h-20 items-center justify-between gap-6 px-6 py-5">
+  <div class="pass-stub bg-card rounded-b-xl flex min-h-20 items-center justify-between gap-6 px-6 py-5">
     <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
       {retired && (
         <p class="-rotate-6 rounded border-3 border-[#b3261e] px-3 py-0.5 font-mono text-lg font-bold text-[#b3261e] uppercase">
@@ -41,29 +41,60 @@ const retired = data.status === 'retired';
 </article>
 
 <style>
+  .pass-body,
   .pass-stub {
     position: relative;
-    border-top: 2px dashed var(--color-card-muted);
+    overflow: hidden;
   }
 
-  /* The notches at each end of the perforation. */
+  .pass-stub {
+    border-top: 2px dashed var(--color-card-muted);
+    transform-origin: top left;
+  }
+
+  /* The notches at each end of the perforation. Each half belongs to its own part of the pass. */
+  .pass-body::before,
+  .pass-body::after,
   .pass-stub::before,
   .pass-stub::after {
     content: '';
     position: absolute;
-    top: -11px;
     width: 20px;
     height: 20px;
     border-radius: 50%;
     background: var(--color-night);
   }
 
+  .pass-body::before,
+  .pass-body::after {
+    bottom: -10px;
+  }
+
+  .pass-stub::before,
+  .pass-stub::after {
+    top: -12px;
+  }
+
+  .pass-body::before,
   .pass-stub::before {
     left: -10px;
   }
 
+  .pass-body::after,
   .pass-stub::after {
     right: -10px;
+  }
+
+  /* The stub starts to tear off. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pass-stub {
+      transition: transform 200ms ease-out;
+    }
+
+    .pass:hover .pass-stub,
+    .pass:focus-within .pass-stub {
+      transform: translateY(3px) rotate(1.5deg);
+    }
   }
 
   .barcode {

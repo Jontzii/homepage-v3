@@ -1,0 +1,22 @@
+---
+// Stays empty if the request fails. The reserved height prevents a layout shift.
+---
+
+<p data-edge-badge class="min-h-5"></p>
+
+<script>
+  const badge = document.querySelector('[data-edge-badge]');
+
+  async function showEdge() {
+    const start = performance.now();
+    const response = await fetch('/api/edge');
+    const roundTrip = Math.round(performance.now() - start);
+    if (!badge || !response.ok) return;
+
+    const { colo } = (await response.json()) as { colo: string | null };
+    if (!colo || !/^[A-Z]{3}$/.test(colo)) return;
+    badge.textContent = `Served to you from ${colo}, ${roundTrip} ms round trip`;
+  }
+
+  addEventListener('load', () => void showEdge().catch(() => {}));
+</script>
