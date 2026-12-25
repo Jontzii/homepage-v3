@@ -18,7 +18,7 @@ const rows = Astro.props.experience.map(({ id, data }) => {
 });
 ---
 
-<div class="border-line bg-panel w-fit max-w-full rounded-lg border p-3 sm:p-6">
+<div data-board class="border-line bg-panel w-fit max-w-full rounded-lg border p-3 sm:p-6">
   <table class="font-mono text-[0.72rem] min-[400px]:text-[0.8rem] sm:text-base lg:text-xl">
     <caption class="text-muted pb-4 text-left font-sans text-sm">Departures</caption>
     <thead class="text-muted text-left font-sans text-xs">
@@ -72,3 +72,9 @@ const rows = Astro.props.experience.map(({ id, data }) => {
     </tbody>
   </table>
 </div>
+
+<script>
+  import { initBoard } from './split-flap';
+
+  document.querySelectorAll<HTMLElement>('[data-board]').forEach(initBoard);
+</script>

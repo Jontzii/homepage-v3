@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **foundation built** (2026-12-25). The static home page is built. It has no client JavaScript. Nothing is deployed yet. Parts that do not exist yet are marked as planned.
+Status: **foundation built** (2026-12-25). The static home page is built. The only client JavaScript is the board animation. Nothing is deployed yet. Parts that do not exist yet are marked as planned.
 
 ## Stack
 
@@ -46,7 +46,7 @@ homepage-v3/
     ├── content.config.ts     # Zod schemas
     ├── components/
     │   ├── seo/Head.astro    # title, meta, canonical, Open Graph, JSON-LD
-    │   ├── board/            # departures board (static, the split-flap animation is planned)
+    │   ├── board/            # departures board and its split-flap animation
     │   ├── flightpath/       # experience timeline (static, the flight path is planned)
     │   ├── boardingpass/     # project cards
     │   ├── logbook/          # education and certifications
@@ -88,11 +88,10 @@ homepage-v3/
 ### Split-flap board
 - Built: the cells are a CSS background (the `flaps` utility) behind ordinary monospaced text, so the HTML
   holds plain words. Set `--cells` to the column width in characters.
-- Server-render the final text. A custom element animates each character cell from the static text on
-  hydration (`client:visible` or a plain `<script>`).
-- Under `prefers-reduced-motion: reduce`, skip the animation and show the final text.
-- Screen readers must read the final text once: use `aria-live="off"` and hide the animation cells from
-  assistive technology.
+- `split-flap.ts` plays the animation once, when the board scrolls into view (about 2 s). It adds a temporary
+  `aria-hidden` layer over the real text and removes it at the end, so screen readers only meet the final text.
+- Under `prefers-reduced-motion: reduce`, it does nothing and the final text shows at once.
+- To test it in headless Chrome, use real time. `--virtual-time-budget` never finishes the animation.
 
 ### Flight-path timeline
 - An SVG path with `stroke-dashoffset` driven by CSS `animation-timeline: view()` / `scroll()`. Browsers

@@ -70,3 +70,39 @@
       transparent calc(var(--cell) - 2px) var(--cell)
     );
 }
+
+/* The temporary animation layer. See components/board/split-flap.ts. */
+.is-flapping {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+
+.flap-layer {
+  position: absolute;
+  inset: 0;
+  padding-block: inherit;
+  text-indent: 0;
+  letter-spacing: 0;
+  -webkit-text-fill-color: currentColor;
+
+  > span {
+    display: inline-block;
+    width: var(--cell);
+    height: 1.2em;
+    padding-right: 2px;
+    text-align: center;
+    vertical-align: top;
+    white-space: pre;
+    animation: flap 70ms linear infinite;
+  }
+
+  > .is-settled {
+    animation: none;
+  }
+}
+
+@keyframes flap {
+  from {
+    transform: scaleY(0.3);
+  }
+}

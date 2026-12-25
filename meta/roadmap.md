@@ -30,7 +30,7 @@
 - [x] Design tokens: palette, type and spacing
 
 ## Phase 3: Motion and polish
-- [ ] Split-flap animation (reduced-motion safe)
+- [x] Split-flap animation (reduced-motion safe)
 - [ ] Scroll-driven flight path: prototype on staging, then the owner decides whether to keep it. Not a launch
   blocker.
 - [ ] Boarding-pass hover effect (a flip or tear can come after launch)
