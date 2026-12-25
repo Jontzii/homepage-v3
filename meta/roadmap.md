@@ -16,8 +16,8 @@
 - [x] Workers Builds for production (`homepage-v3`, confirmed by a release on 2026-12-25): branch `prod`, build `pnpm build`, same deploy command,
   preview builds off
 - [x] Create the `prod` branch
-- [ ] Protect the `prod` branch (changes only by merging from `main`)
-- [ ] Cloudflare Web Analytics (no cookies)
+- [x] Protect the `prod` branch (done by the owner, 2026-12-25). Release with `scripts/release-prod.sh`
+- [x] Cloudflare Web Analytics (no cookies; done by the owner, 2026-12-25)
 - [x] Content collections and schemas, filled from `meta/content.md`
 - [x] Base layout, SEO head component, JSON-LD, sitemap, robots.txt
 
@@ -48,9 +48,9 @@
   three domains use Google mail
 - [x] Redirect v2's `/resume.pdf` to the home page and `/sitemap.xml` to the new sitemap (`public/_redirects`)
 - [x] Favicon: a split-flap "J" tile (sources in `scripts/favicon/`)
-- [ ] Google Search Console: verify the domain, submit `sitemap-index.xml`, request indexing (owner)
+- [x] Google Search Console: verify the domain, submit `sitemap-index.xml`, request indexing (done by the owner, 2026-12-25)
 - [x] Cloudflare does not block search, LinkedIn or AI crawlers (tested by user agent, 2026-12-25)
-- [ ] Retire v2 (archive the repo, remove the Vercel project)
+- [x] Retire v2: repo archived, Vercel project removed (done by the owner, 2026-12-25)
 
 ## Phase 5: Stories (after launch)
 Interview the owner, record the facts in `meta/content.md` (or `src/content/` once it exists), draft, and
@@ -66,7 +66,7 @@ get the owner's approval. Do not start these before the home page is in producti
   becomes public
 - [x] Get a Room! (approved by the owner, 2026-12-25)
 - [x] Flight randomizer (short story, approved by the owner, 2026-12-25)
-- [ ] Update the owner's LinkedIn profile from the finished stories
+- [x] Update the owner's LinkedIn profile from the finished stories (done by the owner, 2026-12-25)
 
 ## Phase 6: Live flights (after launch)
 - [ ] `/api/flights` with OpenSky + cache, and its widget
@@ -78,10 +78,12 @@ get the owner's approval. Do not start these before the home page is in producti
 - [ ] Finnish-language version? (not discussed yet)
 
 ## Open questions
-- Profile photo placement: a "crew ID" card in the contact section is proposed. It is built, and the
-  owner confirms it on review. The photo is in `src/assets/profile.jpg` (the owner's 2026 photo, 1200 px, metadata removed).
+None at the moment.
 
 ### Answered
+- 2026-12-25: The "six years of experience" figure in the LinkedIn summary is settled (owner).
+- 2026-12-25: The profile photo stays in the "Crew ID" card in the contact section. The photo is in
+  `src/assets/profile.jpg` (the owner's 2026 photo, 1200 px, metadata removed).
 - 2026-12-25: Get a Room! was never in public use, and is probably used internally at Vincit. The site labels
   it as an internal tool. The v2 links are dead, but the original student project repo is public and linked. Vincit's later version is not public.
 - 2026-12-25: Contact is links only (GitHub, LinkedIn). No public email. LinkedIn is the way to message.
@@ -89,4 +91,3 @@ get the owner's approval. Do not start these before the home page is in producti
 - 2026-12-22: Flight randomizer appears as an archived project, with a GitHub link only.
 - 2026-12-22: The canonical domain is `joonashiltunen.fi`. All three zones are on Cloudflare DNS. The
   `www.` variants redirect too. `flights.jontzi.com` is retired, and its DNS record is deleted.
-- Is the "six years of experience" figure in the LinkedIn summary current? The first role started in 2019.
