@@ -25,4 +25,4 @@ without the original conversations.
 ## History
 
 - 2026-12-22: Folder created. The project is in the planning phase and has no code yet.
-- 2026-12-25: Foundation scaffolded.
+- 2026-12-25: Site built and launched on `joonashiltunen.fi`, replacing v2.

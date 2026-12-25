@@ -13,7 +13,7 @@
 - [x] ESLint, Prettier, `astro check`, GitHub Actions CI (the workflow has not run yet)
 - [x] Workers Builds for staging: branch `main`, build `pnpm build:staging`, deploy `pnpm cf deploy --prebuilt`,
   preview builds off
-- [ ] Workers Builds for production (`homepage-v3`): branch `prod`, build `pnpm build`, same deploy command,
+- [ ] Confirm Workers Builds for production (`homepage-v3`, no build showed on GitHub on 2026-12-25): branch `prod`, build `pnpm build`, same deploy command,
   preview builds off
 - [x] Create the `prod` branch
 - [ ] Protect the `prod` branch (changes only by merging from `main`)
@@ -36,21 +36,20 @@
 - [x] Boarding-pass hover effect (a flip or tear can come after launch)
 - [x] `/api/edge` and the colo badge in the footer
 - [x] OG image (a static file, rendered from `scripts/og-image.html`)
-- [x] Lighthouse 100 in every category, mobile and desktop (local production build, 2026-12-25). Repeat it on the
-  live site.
+- [x] Lighthouse 100 in every category, mobile and desktop (local production build, 2026-12-25). Also 100 on
+  the live site.
 
 ## Phase 4: Launch
 - [x] Production custom domain in `cloudflare.config.ts`: `joonashiltunen.fi` only
-- [ ] 301 redirects to `joonashiltunen.fi` from `www.joonashiltunen.fi`, `jontzi.com`, `www.jontzi.com`,
-  `joonashiltunen.com` and `www.joonashiltunen.com`
-- [ ] Switch the DNS records from Vercel to the Worker (the zones are already on Cloudflare). Rollback: remove the
+- [x] 301 redirects to `joonashiltunen.fi` from the `www.` host and from `jontzi.com` and `joonashiltunen.com` with
+  their `www.` hosts (one redirect rule per zone, with proxied `A 192.0.2.1` placeholder records)
+- [x] Switch the DNS records from Vercel to the Worker (2026-12-25). Rollback: remove the
   Worker's domain and add back `A joonashiltunen.fi 216.198.79.1` (DNS only). Never touch the MX records: all
   three domains use Google mail
 - [x] Redirect v2's `/resume.pdf` to the home page and `/sitemap.xml` to the new sitemap (`public/_redirects`)
 - [x] Favicon: a split-flap "J" tile (sources in `scripts/favicon/`)
-- [ ] `www.joonashiltunen.fi` did not respond on 2026-12-25. It needs a DNS record and a redirect
 - [ ] Google Search Console: verify the domain, submit `sitemap-index.xml`, request indexing (owner)
-- [ ] Check that Cloudflare's bot settings do not block wanted crawlers (owner)
+- [x] Cloudflare does not block search, LinkedIn or AI crawlers (tested by user agent, 2026-12-25)
 - [ ] Retire v2 (archive the repo, remove the Vercel project)
 
 ## Phase 5: Stories (after launch)

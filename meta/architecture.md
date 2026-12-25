@@ -2,7 +2,7 @@
 
 Status: **foundation built** (2026-12-25). The static home page is built. The only client JavaScript is the board animation
 and the edge badge. It is live on
-staging. Production still serves v2. Parts that do not exist yet are marked as planned.
+staging and, since 2026-12-25, in production. Parts that do not exist yet are marked as planned.
 
 ## Stack
 
@@ -166,7 +166,7 @@ Two permanent environments, one per branch:
 
 ### Migrating from v2
 
-`joonashiltunen.fi` currently points to Vercel (v2).
+Done on 2026-12-25, except for step 4. The steps were:
 1. Set up staging (`staging.jontzi.com`) first and verify it.
 2. Attach the production domains to the production Worker as custom domains. Their DNS is already on
    Cloudflare. Replace the DNS records that point to Vercel.
