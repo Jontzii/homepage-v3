@@ -12,7 +12,13 @@ const stories = new Set((await getCollection('work')).map(({ id }) => id));
 <div class="route relative">
   {/* The lines and the plane start at the centre of the first waypoint. */}
   <div class="bg-line absolute top-4 bottom-0 left-2 w-0.5" aria-hidden="true"></div>
-  <div class="route-line bg-amber absolute top-4 bottom-0 left-2 w-0.5" aria-hidden="true"></div>
+  <div class="route-line absolute top-4 bottom-0 left-2 w-0.5 overflow-clip" aria-hidden="true">
+    {/* The yellow line trails up from the plane. Don't hide the rest of a yellow line under a grey one
+        instead: iOS Safari doesn't paint sticky elements behind its floating toolbar. */}
+    <div class="route-sticky">
+      <div class="bg-amber absolute bottom-0 h-lvh w-full"></div>
+    </div>
+  </div>
   <ol class="ml-2.5">
     {Astro.props.experience.map(({ id, data }) => (
       <li id={id} class="relative scroll-mt-41 pb-16 pl-7 last:pb-0 sm:pl-10">
@@ -75,15 +81,17 @@ const stories = new Set((await getCollection('work')).map(({ id }) => id));
     class="route-plane pointer-events-none absolute top-4 bottom-0 left-[9px]"
     aria-hidden="true"
   >
-    <svg
-      viewBox="0 0 24 24"
-      class="bg-night text-ink size-8 -translate-1/2 rotate-180 rounded-full p-0.5"
-    >
-      <path
-        fill="currentColor"
-        d="M12 2c.8 0 1.4 1.2 1.4 3v4.6l8 5v2l-8-2.4v4.3l2.3 1.8v1.5L12 20.9l-3.7.9v-1.5l2.3-1.8v-4.3l-8 2.4v-2l8-5V5c0-1.8.6-3 1.4-3z"
-      ></path>
-    </svg>
+    <div class="route-sticky">
+      <svg
+        viewBox="0 0 24 24"
+        class="bg-night text-ink size-8 -translate-1/2 rotate-180 rounded-full p-0.5"
+      >
+        <path
+          fill="currentColor"
+          d="M12 2c.8 0 1.4 1.2 1.4 3v4.6l8 5v2l-8-2.4v4.3l2.3 1.8v1.5L12 20.9l-3.7.9v-1.5l2.3-1.8v-4.3l-8 2.4v-2l8-5V5c0-1.8.6-3 1.4-3z"
+        ></path>
+      </svg>
+    </div>
   </div>
 </div>
 
@@ -96,22 +104,21 @@ const stories = new Set((await getCollection('work')).map(({ id }) => id));
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .route {
-        view-timeline: --route block;
-      }
-
       .route-line,
       .route-plane {
         display: block;
-        /* Longhands, because the CSS minifier drops these values from a nameless shorthand. */
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: --route;
-        /*
-         * The plane stays 180px below the top of the screen. The Experience link, and the links from
-         * the departures board (scroll-mt-41 above), bring a waypoint to that same height.
-         */
-        animation-range: exit-crossing -164px exit-crossing calc(100% - 180px);
+      }
+
+      /*
+       * The plane and the end of the line stay 180px below the top of the screen. The Experience link,
+       * and the links from the departures board (scroll-mt-41 above), bring a waypoint to that same
+       * height. Sticky, not animated: a scroll-driven animation that works against the scroll lags on
+       * iOS. No height, so that it can travel the whole route.
+       */
+      .route-sticky {
+        position: sticky;
+        top: 180px;
+        height: 0;
       }
 
       /*
@@ -125,15 +132,6 @@ const stories = new Set((await getCollection('work')).map(({ id }) => id));
         animation-timeline: view();
         animation-range: exit-crossing -180px exit-crossing -164px;
       }
-
-      .route-line {
-        transform-origin: top;
-        animation-name: draw;
-      }
-
-      .route-plane {
-        animation-name: fly;
-      }
     }
   }
 
@@ -146,18 +144,6 @@ const stories = new Set((await getCollection('work')).map(({ id }) => id));
     to {
       border-color: var(--color-amber);
       background-color: var(--color-amber);
-    }
-  }
-
-  @keyframes draw {
-    from {
-      transform: scaleY(0);
-    }
-  }
-
-  @keyframes fly {
-    to {
-      transform: translateY(100%);
     }
   }
 </style>

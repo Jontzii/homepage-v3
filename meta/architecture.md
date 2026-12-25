@@ -104,11 +104,11 @@ homepage-v3/
 - To test it in headless Chrome, use real time. `--virtual-time-budget` never finishes the animation.
 
 ### Flight-path timeline
-- Built: a line and a plane marker over the static timeline, driven only by CSS (`view-timeline` on
-  `.route`). The plane stays 180px from the top of the
-  screen while the route scrolls past, and the links to a job land with its waypoint under the plane. If the
+- Built: a line and a plane marker over the static timeline, driven only by CSS. The plane and the
+  end of the line are `position: sticky`, 180px from the top of the screen, while the route scrolls past, and the links to a job land with its waypoint under the plane. If the
   header or heading sizes change, check that they still line up.
-- Waypoints are hollow and grey until the plane passes, then solid yellow. The change happens under the plane.
+- Don't move the plane with a scroll-driven animation: it lagged on iOS, where those update at 60 Hz at most.
+- Waypoints are hollow and grey until the plane passes, then solid yellow (a `view()` animation). The change happens under the plane.
 - Browsers without scroll-driven animations, and visitors with reduced motion, get the plain timeline.
 
 ### Edge badge ("served from HEL")
