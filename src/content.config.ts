@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use a quoted "YYYY-MM"');
@@ -30,16 +30,24 @@ const experience = defineCollection({
 });
 
 const projects = defineCollection({
-  loader: file('src/content/projects.yaml'),
-  schema: z.object({
-    name: z.string(),
-    order: z.number(),
-    status: z.enum(['active', 'internal', 'retired']),
-    summary: z.string(),
-    stack: z.array(z.string()),
-    url: z.url().optional(),
-    repo: z.url().optional(),
-  }),
+  /** The Markdown body is the project's story. A project without one gets no page of its own. */
+  loader: glob({ base: 'src/content/projects', pattern: '*.md' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      order: z.number(),
+      status: z.enum(['active', 'internal', 'retired']),
+      summary: z.string(),
+      stack: z.array(z.string()),
+      url: z.url().optional(),
+      repo: z.url().optional(),
+      role: z.string().optional(),
+      period: z.string().optional(),
+      team: z.string().optional(),
+      screenshots: z
+        .array(z.object({ src: image(), alt: z.string(), caption: z.string() }))
+        .default([]),
+    }),
 });
 
 const education = defineCollection({

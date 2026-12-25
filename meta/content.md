@@ -92,9 +92,31 @@ NomiCam is now part of Amazon Ring (according to v2).
     Do not link the live URL. **Show it as an archived project** with a GitHub link only (owner's choice,
     2026-12-22). The aviation theme suits an "archived" label well, for example a "RETIRED" stamp on the
     boarding pass.
-- **Get a Room!:** a PWA for booking a meeting room on the fly, using Google Workspace and Google Calendar
-  APIs. Runs on Google Cloud Run. Never in public use, probably used internally at Vincit (owner, 2026-12-25).
-  Both links were dead on 2026-12-25: https://getaroom.vincit.com · https://github.com/Vincit/get-a-room
+- **Get a Room!:** a PWA for booking a meeting room on the fly. Source: https://github.com/Get-A-Room/get-a-room
+  (public, MIT), read on 2026-12-25 with its final report and poster (`documentation/`).
+  - **What it was:** a student project for Vincit (the customer) on Tampere University's software engineering
+    project courses, autumn 2021 (30 August – 17 December, seven sprints). A team of seven, about 1,400 hours.
+    It led directly to the owner's job at Vincit, which started in March 2022 (owner, 2026-12-25).
+  - **Problem:** Vincit booked rooms in Google Calendar, which was laborious for ad hoc bookings, especially
+    on a phone.
+  - **Owner's role (final report):** backend developer. Wrote "a large part of its main functionality" and
+    the majority of the backend's unit tests, and was responsible for working out how to use Google's APIs.
+    Not the owner's: architecture, deployments, CI/CD, UI and UX.
+  - **Stack:** TypeScript throughout. React, Material UI; Node.js, Express, Jest; MongoDB Atlas; Google
+    Calendar API and Admin SDK, Google SSO; two Cloud Run services (Nginx with the frontend, and the backend).
+  - **Technical points from the code:** a room accepts a booking asynchronously, so the backend creates the
+    event, polls until the room answers, and deletes the event if the room declines. The free/busy query
+    takes at most 50 calendars, so rooms are fetched in chunks. The report names the slow Google API as the
+    main limitation. Passport was tried for login and dropped for Google's own library.
+  - **Outcome:** in production at Vincit by the end of the project, and some employees started using it.
+    Tested with four end users. Never in public use (owner, 2026-12-25). Known gaps at handover: GDPR
+    consent, and the frontend crashed when it lost its connection.
+  - **Afterwards:** Vincit developed it further as its own internal tool, mostly without the owner (owner, 2026-12-25). That code is not
+    public, so describe only the original version. The public repo is the original.
+  - **Hardest part (owner, 2026-12-25):** getting the Google login to work correctly. The owner no longer
+    remembers what they would do differently.
+  - **Screenshots:** from the repo, used with the owner's permission.
+  - **Dead links:** https://getaroom.vincit.com · https://github.com/Vincit/get-a-room
 
 ## Interests and hobbies
 - Professional interests: payment systems, the aviation industry, cloud computing and architecture,

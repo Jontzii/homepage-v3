@@ -13,7 +13,7 @@
 - [x] ESLint, Prettier, `astro check`, GitHub Actions CI (the workflow has not run yet)
 - [x] Workers Builds for staging: branch `main`, build `pnpm build:staging`, deploy `pnpm cf deploy --prebuilt`,
   preview builds off
-- [ ] Confirm Workers Builds for production (`homepage-v3`, no build showed on GitHub on 2026-12-25): branch `prod`, build `pnpm build`, same deploy command,
+- [x] Workers Builds for production (`homepage-v3`, confirmed by a release on 2026-12-25): branch `prod`, build `pnpm build`, same deploy command,
   preview builds off
 - [x] Create the `prod` branch
 - [ ] Protect the `prod` branch (changes only by merging from `main`)
@@ -55,13 +55,14 @@
 ## Phase 5: Stories (after launch)
 Interview the owner, record the facts in `meta/content.md` (or `src/content/` once it exists), draft, and
 get the owner's approval. Do not start these before the home page is in production (owner, 2026-12-25).
-- [ ] Subpage templates: `/work/[slug]` and `/projects/[slug]`
+- [x] Subpage template: `/projects/[slug]`
+- [ ] Subpage template: `/work/[slug]`
 - [ ] Vincit: JORE4 for HSL
 - [ ] Vincit: Lapland Hotels & Safaris
 - [ ] Vincit: other client projects (choose which ones have enough of a story)
 - [ ] NomiCam
 - [ ] Finnair (public information only)
-- [ ] Get a Room!
+- [x] Get a Room! (approved by the owner, 2026-12-25)
 
 ## Phase 6: Live flights (after launch)
 - [ ] `/api/flights` with OpenSky + cache, and its widget
@@ -78,7 +79,7 @@ get the owner's approval. Do not start these before the home page is in producti
 
 ### Answered
 - 2026-12-25: Get a Room! was never in public use, and is probably used internally at Vincit. The site labels
-  it as an internal tool, with no links (the v2 links are dead).
+  it as an internal tool. The v2 links are dead, but the original student project repo is public and linked. Vincit's later version is not public.
 - 2026-12-25: Contact is links only (GitHub, LinkedIn). No public email. LinkedIn is the way to message.
 - 2026-12-25: The side projects are Get a Room! and Flight randomizer (archived). There are no newer ones.
 - 2026-12-22: Flight randomizer appears as an archived project, with a GitHub link only.

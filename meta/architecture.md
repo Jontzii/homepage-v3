@@ -45,7 +45,7 @@ homepage-v3/
 ├── scripts/                  # sources of og.png and the favicons
 └── src/
     ├── assets/               # images processed at build time
-    ├── content/              # YAML: experience, projects, education, certifications
+    ├── content/              # YAML: experience, education, certifications. Markdown: projects/
     ├── content.config.ts     # Zod schemas
     ├── components/
     │   ├── seo/Head.astro    # title, meta, canonical, Open Graph, JSON-LD
@@ -62,7 +62,8 @@ homepage-v3/
     │   ├── 404.astro
     │   ├── robots.txt.ts     # differs per environment
     │   ├── api/edge.ts       # on-demand Worker route
-    │   ├── work/[slug].astro, projects/[slug].astro, live.astro   # planned, after launch
+    │   ├── projects/[slug].astro # a project's story
+    │   ├── work/[slug].astro, live.astro   # planned
     └── styles/global.css     # Tailwind v4 @theme tokens and the `flaps` utility
 ```
 
@@ -72,7 +73,8 @@ homepage-v3/
   short summary lives in the frontmatter (used on the home page) and the story in the Markdown body.
 - `experience` holds the employers, roles and dates. A `work` entry refers to its employer there, so one
   employer can have several stories (Vincit has several client projects).
-- Generate a page, and link to it, only when the entry has a finished story.
+- Generate a page, and link to it, only when the entry has a finished story (a non-empty Markdown body).
+- Built: `src/content/projects/*.md` and `src/pages/projects/[slug].astro`. `/work/[slug]` is still planned.
 
 ## SEO plan
 
