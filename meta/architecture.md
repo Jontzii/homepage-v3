@@ -40,7 +40,7 @@ homepage-v3/
 ├── astro.config.mjs          # site URL, adapter, sitemap, fonts
 ├── cloudflare.config.ts      # Worker name, domains and assets per environment
 ├── .github/workflows/ci.yml  # QA and build, no deploy
-├── public/                   # favicon, _headers, og.png
+├── public/                   # favicon, _headers, _redirects, og.png
 ├── scripts/og-image.html     # source of og.png
 └── src/
     ├── assets/               # images processed at build time
@@ -166,7 +166,7 @@ Two permanent environments, one per branch:
 1. Set up staging (`staging.jontzi.com`) first and verify it.
 2. Attach the production domains to the production Worker as custom domains. Their DNS is already on
    Cloudflare. Replace the DNS records that point to Vercel.
-3. Keep v2's URLs working: `/resume.pdf` → redirect or replace; `/#about` and similar anchors.
+3. Keep v2's URLs working: `/resume.pdf` redirects to the home page (`public/_redirects`); `/#about` and similar anchors.
 4. Remove the Vercel project after the switch.
 
 ### Secrets

@@ -43,7 +43,7 @@
 - [ ] 301 redirects to `joonashiltunen.fi` from `www.joonashiltunen.fi`, `jontzi.com`, `www.jontzi.com`,
   `joonashiltunen.com` and `www.joonashiltunen.com`
 - [ ] Switch the DNS records from Vercel to the Worker (the zones are already on Cloudflare)
-- [ ] Redirects for v2 URLs (`/resume.pdf`)
+- [x] Redirect v2's `/resume.pdf` to the home page (`public/_redirects`)
 - [ ] Retire v2 (archive the repo, remove the Vercel project)
 
 ## Phase 5: Stories (after launch)

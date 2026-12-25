@@ -29,9 +29,9 @@ in two areas that the current role has opened up:
   that run behind them.
 - **The aviation industry:** how airlines and the wider industry work, beyond the software itself.
 
-Suggested site wording: *"Lately I've been learning the world of payments in the aviation industry, and
-I'm eager to go deeper into both: how payment systems work end to end, and how the airline business
-works behind the scenes. I also keep expanding my cloud skills, mainly on Azure and AWS."*
+Site wording (2026-12-25): *"I want to keep learning about two things: how payment systems work end to end,
+and how the airline business works behind the scenes. I'm also expanding my cloud skills, mainly on Azure and
+AWS."*
 
 ## Experience
 
