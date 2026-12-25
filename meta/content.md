@@ -65,13 +65,25 @@ AWS."*
       continues it in the new area. Moving one back failed, because versions of the same stop looked identical.
     - Across all the repos: CodeQL, dependency, licence and secret scanning, workflow permissions, containers
       without root, Application Insights.
-- **Lapland Hotels & Safaris:** full-stack developer building new e-commerce websites and services. Built a
-  completely new hotel website with a custom booking engine, and a new website for booking experiences.
-  .NET, Next.js, Storyblok, Entity Framework, PostgreSQL, Azure. Case study:
-  https://www.vincit.com/grandone-lapland-safaris
-  - v2 also claimed: integrations with SmartHotel and Oracle Opera, led development of the booking-engine
-    admin software, and mobile conversion rate up by as much as 100 % after release. **Ask the owner
-    before reusing these.**
+- **Lapland Hotels & Safaris:** full-stack developer on a new hotel website with a custom booking engine, and a new
+  website for booking experiences. .NET, Next.js, Storyblok, Entity Framework, PostgreSQL, Azure.
+  - **Background** (Vincit: https://www.vincit.com/our-work/lapland-hotels-safaris and
+    https://www.vincit.com/grandone-lapland-safaris): hotels first, then safaris on the same engine and design.
+    Guests used to drop off while booking. The new flow shows availability and prices in the first step, and the
+    safaris site has a cart for several activities. 73% of hotel traffic is now mobile, and fewer carts are abandoned.
+  - **From the owner (2026-12-25):**
+    - Joined around spring 2024, when the project was under way but little was done. Left for JORE4 when it had
+      mostly wound down, as the second-last person on the team. For most of the time: three developers, a tech lead,
+      a part-time designer, a project manager and a technical manager (exact title not remembered).
+    - Mostly the booking engine, and a lot of both websites. Heavily involved in the integrations for
+      the hotels, but not much in those for the safaris (the owner wants the site to say just "involved"). **Not**
+      involved in the shared equipment (snowmobile) availability logic, which another system outside the team handled.
+    - Built the safaris site's activity booking calendar (participants, dates, prices, "only a few left").
+    - Built a small admin tool for staff at the end, for example for looking up member details. Others later added
+      features such as combining two member IDs. So don't say "led development of the admin software", as v2 did.
+    - Hardest: getting the Oracle integrations to work as wanted. The booking engine reached Oracle through
+      SmartHotel, the admin tool directly. Both systems may be named. Keep the wording kind.
+  - Don't use v2's claim that mobile conversion rose by up to 100 %: there is no public source for it.
 - **E-sports client:** planned, researched and helped build a proof-of-concept bot. Worked with several
   e-sports data feed APIs and the Twitch APIs. Python, TypeScript, AWS.
 - **Vincit internal payroll software:** maintained and developed it. It calculates bonuses and similar,

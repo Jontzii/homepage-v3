@@ -26,10 +26,11 @@
       story: jore4
     - name: Lapland Hotels & Safaris
       summary: >-
-        Built a completely new hotel website with a custom booking engine, and a new website for
-        booking experiences.
+        Helped build a completely new hotel website with a custom booking engine, and a new website
+        for booking experiences. Worked mostly on the booking engine.
       stack: [.NET, Next.js, Storyblok, Entity Framework, PostgreSQL, Azure]
       url: https://www.vincit.com/grandone-lapland-safaris
+      story: lapland-hotels-safaris
     - name: E-sports client
       summary: >-
         Planned, researched and helped build a proof-of-concept bot that used e-sports data feeds
