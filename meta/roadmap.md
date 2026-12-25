@@ -70,9 +70,11 @@ get the owner's approval. Do not start these before the home page is in producti
 
 ## Phase 6: Not decided
 The next feature has not been chosen. The candidates are in "Possible ideas for the future" in
-[vision.md](vision.md). Live flights were planned here, but went back to `maybe` on 2026-12-25:
-- [ ] `/api/flights` with OpenSky + cache, and its widget
-- [ ] `/live` page, with a teaser on the home page
+[vision.md](vision.md). Live flights were planned here, but went back to `maybe` on 2026-12-25.
+The likely next step is a live board on the home page, starting with `/api/flights` tested on staging (see "Idea in
+depth" in vision.md):
+- [ ] `/api/flights` with a cache, tested on staging
+- [ ] The live board on the home page
 
 ## Later or maybe
 - [ ] Hidden terminal

@@ -116,11 +116,15 @@ homepage-v3/
 - Measure latency on the client (the time of a `fetch('/api/edge')` round trip). Label it honestly.
 
 ### Live flights near HEL (only a possible idea, see vision.md)
-- Data source: **OpenSky Network** REST API (`/states/all` with a bounding box around EFHK). Its free
-  tier now needs OAuth2 client credentials, and anonymous access has a very small quota. Check the current
-  terms. Store the credentials as Worker secrets.
-- Cache the response for about 60 s (KV or the Cache API) so that visitor traffic never multiplies the
-  upstream calls. Return only the callsign, altitude, heading and speed.
+- **Data source, first choice: adsb.lol.** `/v2/point/{lat}/{lon}/{radius}` returns aircraft in a circle. The data is
+  under ODbL, so credit it on the page. It seems to need no key. Rate limits are dynamic, with no promised number.
+- **Backup: OpenSky Network.** `/states/all` with a bounding box around EFHK. Needs OAuth2 client credentials (Worker
+  secrets) and allows 4,000 credits a day. For research and non-commercial use only.
+- Both were looked up through web search on 2026-12-25. Read the current terms before building. Neither has been
+  tested from a Worker.
+- Cache the response for about 60 s so that visitor traffic never multiplies the upstream calls. The Cache API is
+  separate in each data centre, so use KV if the calls add up. Return only the callsign, altitude, speed and
+  climb or descent.
 - Do **not** use FlightRadar24. v2's flight randomizer used it, but its terms forbid this kind of use
   without a commercial plan.
 

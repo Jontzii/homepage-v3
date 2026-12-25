@@ -89,6 +89,38 @@ agent's strongest suggestions. Check third-party terms and costs before starting
 | Day theme | A light version of the design, following the visitor's system setting. | Every colour pair must still meet WCAG AA. |
 | Helsinki airport weather | The current METAR for EFHK with a plain-language translation. | As much of a gimmick as the live flights, but smaller. |
 
+### Idea in depth: live board, "Overhead now, HEL"
+
+Discussed on 2026-12-25. The owner likes this one, and it is the likely next feature. Not started, and the details
+are the agent's proposal.
+
+- **What:** a second departures-style board, not a radar map. Columns: callsign, altitude, speed and status
+  (climbing, descending). About six aircraft. No map library.
+- **Where:** on the home page between Education and Contact. No `/live` page to begin with.
+- **Behaviour:** refreshes once a minute, only while visible. The section stays hidden when there is no data, so
+  quiet nights and failures never show an empty board.
+- **Limit:** the position feeds have no destinations.
+- **First step:** build `/api/flights` alone and test it on staging. It is not known whether the data sources accept
+  requests from Cloudflare's servers. Build the board only when the data works. Sources are in
+  [architecture.md](architecture.md).
+
+### Idea in depth: "What happens when you tap Pay?"
+
+The "Journey of a payment" idea, discussed on 2026-12-25. The owner is not convinced yet, so it stays a possible idea.
+
+- **What:** a page (for example `/payments`) with a fake "Pay" button that shows step by step what happens before
+  "Payment complete". No real payment, no card details, nothing sent anywhere.
+- **Steps:** the wallet gives the shop a token and a one-time cryptogram; the bank is asked and reserves the money
+  (authorisation); the shop claims it (capture); the money arrives later (settlement).
+- **Scenarios:** approved, declined, timeout, refund. Timeout is the most interesting: the shop does not know whether
+  the bank said yes, so a blind retry could charge twice. This leads to idempotency and reversals.
+- **Build:** a readable static article first, starting with approved and timeout. Add the simulator (typed scenario
+  data and a small custom element, no React) only if the text works alone.
+- **Before starting:** the owner checks whether the employer has rules on publishing about payments. Every step needs
+  a public source and the owner's review.
+- **Open:** the audience (the agent suggests non-experts, with expandable technical detail), and whether to use the
+  flight metaphor or only the visual style.
+
 ## Non-goals
 
 - Blog or CMS for now. Content collections can support a blog later if it is wanted.
