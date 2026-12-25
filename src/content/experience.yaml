@@ -19,10 +19,11 @@
   engagements:
     - name: JORE4 for HSL
       summary: >-
-        Built the frontend and backends of the new public transport registry, and also worked on its
-        infrastructure.
+        Worked on the frontend and backends of the new public transport registry, mainly on stops and
+        terminals, and also on its infrastructure.
       stack: [React, Spring Boot, Hasura]
       url: https://github.com/HSLdevcom/jore4
+      story: jore4
     - name: Lapland Hotels & Safaris
       summary: >-
         Built a completely new hotel website with a custom booking engine, and a new website for

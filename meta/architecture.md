@@ -77,7 +77,8 @@ homepage-v3/
 - Generate a page, and link to it, only when the entry has a finished story (a non-empty Markdown body).
 - Built: `src/content/projects/*.md` and `src/pages/projects/[slug].astro`, `src/content/work/*.md` and
   `src/pages/work/[slug].astro`. Both use `src/layouts/Story.astro`. A `work` file named after a job's id in
-  `experience.yaml` gets a link in the timeline. Links from single client projects are not built yet.
+  `experience.yaml` gets a link in the timeline. A client project links to its story with
+  `story: <file name>` in `experience.yaml`.
 
 ## SEO plan
 

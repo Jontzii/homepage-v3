@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -23,6 +23,7 @@ const experience = defineCollection({
           summary: z.string(),
           stack: z.array(z.string()),
           url: z.url().optional(),
+          story: reference('work').optional(),
         }),
       )
       .default([]),
@@ -30,13 +31,14 @@ const experience = defineCollection({
 });
 
 const work = defineCollection({
-  /** Stories about jobs. The file name is the job's id in experience.yaml. */
+  /** Stories about jobs. A file named after a job in experience.yaml is that job's story. */
   loader: glob({ base: 'src/content/work', pattern: '*.md' }),
   schema: z.object({
     name: z.string(),
     summary: z.string(),
     role: z.string(),
     period: z.string(),
+    team: z.string().optional(),
     stack: z.array(z.string()),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
   }),

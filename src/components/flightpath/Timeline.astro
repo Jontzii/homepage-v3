@@ -56,6 +56,11 @@ const stories = new Set((await getCollection('work')).map(({ id }) => id));
                 <div class="max-w-2xl">
                   <p class="leading-relaxed">{item.summary}</p>
                   <p class="text-muted mt-1 text-sm">{item.stack.join(', ')}</p>
+                  {item.story && (
+                    <p class="mt-2">
+                      <a href={`/work/${item.story.id}/`}>Read the story of {item.name}</a>
+                    </p>
+                  )}
                 </div>
               </li>
             ))}

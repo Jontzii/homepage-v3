@@ -43,9 +43,28 @@ AWS."*
 
 ### Vincit: Software Developer
 - **Dates:** March 2022 – January 2026 · Tampere Metropolitan Area
-- **JORE4 for HSL (Helsingin Seudun Liikenne):** full-stack developer building the new public transport
-  registry. Built the frontend and backends, and also worked on the infrastructure. React, Spring Boot,
-  Hasura. The source code is public on HSL's GitHub.
+- **JORE4 for HSL (Helsingin Seudun Liikenne):** full-stack developer on the new public transport registry. Worked
+  on the frontend and backends, and also on the infrastructure. React, Spring Boot, Hasura. The source code is
+  public on HSL's GitHub. The project had been running for years when the owner joined, so never write that they
+  built it, or built it from scratch (owner, 2026-12-25).
+  - **Background** (Vincit: https://www.vincit.com/our-work/hsl and
+    https://www.vincit.com/we-do/designing-accessibility-hsl-public-transport-registry): Jore is HSL's master
+    database for lines, routes, stops, terminals and timetables. It feeds other systems, such as the HSL app, and
+    is used by planners and the people who maintain the stops. HSL chose Vincit in November 2020. Three modules:
+    routes and lines, timetables, stops. Sources disagree on the old system's age (1970s or 1990s).
+  - **The owner's public work** (HSLdevcom pull requests by Jontzii, read 2026-12-25): May 2025 – January 2026,
+    about 160 merged. Mostly the stops module, in `jore4-ui` (React, TypeScript) and `jore4-tiamat`, HSL's fork of
+    Entur's open source stop register (Java, Spring Boot).
+    - From the owner (2026-12-25): joined in spring 2025. Three to four regular developers, a tech lead, two
+      designers and a scrum master/project lead. Mostly frontend, other parts later. Still in development when the owner left.
+      Also the team's security champion for some time: took part in HSL's champion meetings and drove the themes
+      in the team.
+    - Features: moving a stop to another stop area, changing a stop's validity and priority, terminals (create,
+      edit, move and delete on the map, info spots), copying a stop area or a stop, CSV export.
+    - Moving a stop: stops have versions with validity dates. The move cuts the old version the day before and
+      continues it in the new area. Moving one back failed, because versions of the same stop looked identical.
+    - Across all the repos: CodeQL, dependency, licence and secret scanning, workflow permissions, containers
+      without root, Application Insights.
 - **Lapland Hotels & Safaris:** full-stack developer building new e-commerce websites and services. Built a
   completely new hotel website with a custom booking engine, and a new website for booking experiences.
   .NET, Next.js, Storyblok, Entity Framework, PostgreSQL, Azure. Case study:
@@ -57,7 +76,8 @@ AWS."*
   e-sports data feed APIs and the Twitch APIs. Python, TypeScript, AWS.
 - **Vincit internal payroll software:** maintained and developed it. It calculates bonuses and similar,
   with integrations to several other systems. React, Express.js, TypeScript, AWS.
-- **Energy-sector contractor:** worked on a customer information system (CIS) that many of Finland's
+- **Energy-sector contractor:** (the master's thesis was made for this client. The client's name is not public, so
+  never write it here or on the site; owner, 2026-12-25.) Worked on a customer information system (CIS) that many of Finland's
   largest energy companies use. Worked on the reporting module of the flagship product, adapted it for a
   new foreign market, and built a new reporting microservice for a new product. .NET, React, Entity
   Framework, Azure.

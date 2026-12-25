@@ -57,9 +57,10 @@ Interview the owner, record the facts in `meta/content.md` (or `src/content/` on
 get the owner's approval. Do not start these before the home page is in production (owner, 2026-12-25).
 - [x] Subpage template: `/projects/[slug]`
 - [x] Subpage template: `/work/[slug]`
-- [ ] Vincit: JORE4 for HSL
+- [x] Vincit: JORE4 for HSL (approved by the owner, 2026-12-25)
 - [ ] Vincit: Lapland Hotels & Safaris
-- [ ] Vincit: other client projects (choose which ones have enough of a story)
+- [ ] Vincit: the energy-sector client, unnamed (the owner chose three Vincit stories, 2026-12-25. The e-sports bot
+  and the payroll software stay as short entries)
 - [x] NomiCam (approved by the owner, 2026-12-25)
 - [ ] Finnair (public information only)
 - [x] Get a Room! (approved by the owner, 2026-12-25)
