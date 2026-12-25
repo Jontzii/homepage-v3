@@ -70,6 +70,7 @@ Newest entries go at the bottom. Format: date, decision, reason, alternatives co
 - **Reason:** the owner's choice. It replaces the outdated v2 sooner.
 
 ## 2026-12-25: Live flights after launch, and the flight path is an experiment
+- **Update, later on 2026-12-25:** live flights are only a possible idea now. See vision.md.
 - `/api/flights` and `/live` come after launch. The colo badge stays in the launch scope, in the footer.
 - The experience section ships as a static timeline. The flight-path animation is added on top only if the
   prototype convinces the owner.

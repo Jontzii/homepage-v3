@@ -31,7 +31,7 @@ The home page is a short, complete overview. The details live on subpages (decid
 | `/` | The overview: every role and project in brief, with links to the subpages |
 | `/work/[slug]` | Stories about positions and client projects at Finnair, Vincit and NomiCam |
 | `/projects/[slug]` | Side project stories, starting with Get a Room! |
-| `/live` | Live flights near HEL and the edge badge (after launch) |
+| `/live` | Live flights near HEL and the edge badge (only a possible idea since 2026-12-25) |
 | `/404` | Themed error page, for example "Diverted" |
 
 - **Home page entries stay brief:** employer or project, role, dates, one or two sentences and a link.
@@ -51,7 +51,7 @@ The home page scrolls as one "flight". Each section works on its own with stable
 3. **Boarding passes (projects).** Each side project is a boarding-pass card that flips or tears open to
    show the stack and links, including the project's own page if it has one.
 4. **Logbook (education and certifications).** Styled like a pilot's logbook.
-5. **Live from the edge (after launch).** A small teaser that links to `/live`, where the full widgets are.
+5. **Live from the edge (only if `/live` is built).** A small teaser that links to `/live`, where the full widgets are.
 6. **Request clearance (contact).** GitHub and LinkedIn links.
 
 ## Feature ideas
@@ -62,13 +62,32 @@ The home page scrolls as one "flight". Each section works on its own with stable
 | Scroll-driven flight-path timeline for experience | accepted | Built and kept (2026-12-25). A plane and line over a static timeline. |
 | Boarding-pass project cards | accepted | |
 | "Served to you from HEL" edge badge | accepted | In the footer at launch. Shows the Cloudflare data centre (colo) that served the request. Optional client-measured latency. |
-| Live flights near Helsinki (HEL) | accepted (after launch) | Worker route that fetches OpenSky Network data, cached for about 60 s. See architecture.md. |
+| Live flights near Helsinki (HEL) | maybe | Was accepted for after launch. On 2026-12-25 the owner found it a bit of a random gimmick. If flight data is used at all, the flight picker below may be a better use. Worker route that fetches OpenSky Network data, cached for about 60 s. See architecture.md. |
 | Page transitions between home page entries and subpages | maybe | For example, a board row or boarding pass expands into its page. Progressive enhancement, and off under reduced motion. |
 | Hidden terminal (`~` or ⌘K) with `whoami`, `ls projects`, `cat experience/...` | accepted (later phase) | An extra, not core. Use the same content collections as the page. |
 | CV PDF generated from the content data | maybe | The owner is undecided. If built, generate it at build time so it cannot fall out of date. |
 | 3D or WebGL globe | parked | Expensive for performance and maintenance. Reconsider only after the core site is done. |
 | Visitor counter or visitor map | rejected | The owner does not want it (2026-12-22). |
 | Glowing cursor from v2 | maybe | A nostalgic nod to v2, perhaps restyled as a radar sweep. Low priority. |
+
+### Possible ideas for the future
+
+Collected on 2026-12-25, after launch. All are `maybe`: none is approved or scheduled. The first two are the
+agent's strongest suggestions. Check third-party terms and costs before starting any of them.
+
+| Idea | What it is | Watch out for |
+|---|---|---|
+| Journey of a payment | An interactive page: tap "Pay" and follow a generic wallet payment through tokenisation, authorisation, capture and settlement, drawn as a flight. The visitor can trigger a decline, a timeout or a refund. Shows the owner's field, which the short Finnair entry cannot. | Public sources only (for example the Apple Pay and Google Pay docs). Nothing about any employer's systems. The text must work without the animation. |
+| Wallet pass as a business card | "Add to Apple Wallet / Google Wallet": a boarding-pass style card with the owner's name, title and site link. Combines the theme with wallets, which the owner works with. | Apple passes need a paid developer account and a signing certificate that expires. Google Wallet needs an issuer account. Generic design, no airline branding. |
+| How this site was built | A project story: the split-flap board, the iOS flight path lag, no cookies, the move from Vercel to Workers. Much of the material is already in `meta/`. | Needs the owner's voice, through the usual interview. |
+| Open source work | A short list of selected public pull requests from JORE4, linked from its story. Real evidence, since most of the owner's work is not public. | Choose by hand and explain each one. A raw list or a count says little. |
+| Flight picker for the simulator | Flight randomizer back in service: suggests a flight from an airport to fly in a simulator. Gives the retired project a second chapter. | OpenSky's live positions have no destinations. Check its flight history data and terms, or use a small curated route list. Not Flightradar24. |
+| Decline code decoder | A small tool that explains common card decline codes in plain language, styled like a decoded weather report. Could be part of the payment page. | Codes differ between networks and providers, so cite public sources. |
+| Payments and aviation glossary | Short explanations of terms such as authorisation, capture, chargeback, PNR and codeshare. Fits the two areas the owner wants to learn. | Avoid thin content. Better as one good page than many small ones. |
+| Release log | A page that lists the site's production releases from GitHub, styled like a flight log. Cheap, because the releases already exist. | Mostly interesting to developers. Could be a section of "How this site was built". |
+| Simulator logbook | Flights the owner has flown in the simulator, with routes and short notes. | Only worth it if the owner keeps it up to date. |
+| Day theme | A light version of the design, following the visitor's system setting. | Every colour pair must still meet WCAG AA. |
+| Helsinki airport weather | The current METAR for EFHK with a plain-language translation. | As much of a gimmick as the live flights, but smaller. |
 
 ## Non-goals
 

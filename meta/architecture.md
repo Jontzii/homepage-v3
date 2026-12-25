@@ -64,7 +64,7 @@ homepage-v3/
     │   ├── api/edge.ts       # on-demand Worker route
     │   ├── projects/[slug].astro # a project's story
     │   ├── work/[slug].astro     # a job's story
-    │   ├── live.astro            # planned
+    │   ├── live.astro            # only a possible idea, see vision.md
     └── styles/global.css     # Tailwind v4 @theme tokens and the `flaps` utility
 ```
 
@@ -115,7 +115,7 @@ homepage-v3/
 - The Worker reads `request.cf.colo` (an IATA airport code, which fits the theme).
 - Measure latency on the client (the time of a `fetch('/api/edge')` round trip). Label it honestly.
 
-### Live flights near HEL
+### Live flights near HEL (only a possible idea, see vision.md)
 - Data source: **OpenSky Network** REST API (`/states/all` with a bounding box around EFHK). Its free
   tier now needs OAuth2 client credentials, and anonymous access has a very small quota. Check the current
   terms. Store the credentials as Worker secrets.
