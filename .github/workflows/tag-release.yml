@@ -1,0 +1,62 @@
+# Tags every push to the prod branch (= a production deploy on Cloudflare) and creates a
+# GitHub release whose notes list the titles of all commits since the previous release.
+# Tag format: YYYY-MM-DD.N (UTC date), numbered from 1 each day: 2026-12-25.1, 2026-12-25.2, …
+name: Tag production release
+
+on:
+  push:
+    branches: [prod]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tag-release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # all tags, to number releases and generate notes
+
+      - name: Skip if this commit is already released
+        id: check
+        run: |
+          existing=$(git tag --points-at HEAD --list '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].*' | head -1)
+          if [ -n "$existing" ]; then
+            echo "Commit already tagged as $existing"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create tag and release
+        if: steps.check.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day="$(date -u +%F)"
+          n=1
+          while git rev-parse -q --verify "refs/tags/$day.$n" >/dev/null; do
+            n=$((n + 1))
+          done
+          tag="$day.$n"
+
+          # Previous release = nearest tag in prod's history.
+          prev=$(git describe --tags --abbrev=0 \
+            --match '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].*' HEAD 2>/dev/null || true)
+          range="${prev:+$prev..}HEAD"
+
+          {
+            echo "## Changes"
+            echo
+            git log --no-merges --reverse --format='- %s (%h)' "$range"
+            if [ -n "$prev" ]; then
+              echo
+              echo "**Full diff:** $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$prev...$tag"
+            fi
+          } > notes.md
+
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md
+          echo "Released $tag ($GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"

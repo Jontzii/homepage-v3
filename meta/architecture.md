@@ -40,9 +40,9 @@ homepage-v3/
 ├── meta/                     # project memory (this folder)
 ├── astro.config.mjs          # site URL, adapter, sitemap, fonts
 ├── cloudflare.config.ts      # Worker name, domains and assets per environment
-├── .github/workflows/ci.yml  # QA and build, no deploy
+├── .github/workflows/        # ci.yml: QA and build, no deploy. tag-release.yml: tags and releases
 ├── public/                   # favicon, _headers, _redirects, og.png
-├── scripts/                  # sources of og.png and the favicons
+├── scripts/                  # release script, sources of og.png and the favicons
 └── src/
     ├── assets/               # images processed at build time
     ├── content/              # YAML: experience, education, certifications. Markdown: projects/, work/
@@ -140,8 +140,9 @@ Two permanent environments, one per branch:
 | `main` | **staging** | `staging.jontzi.com` |
 | `prod` | **production** | `jontzi.com`, `joonashiltunen.fi`, `joonashiltunen.com` |
 
-- **Flow:** work goes to `main` and is checked on staging. To release, merge `main` into `prod`. Do not
-  commit directly to `prod`.
+- **Flow:** work goes to `main` and is checked on staging. To release, the owner runs
+  `./scripts/release-prod.sh`, which fast-forwards `origin/prod` to `origin/main` after a confirmation. Do not use
+  pull requests for releases (GitHub cannot fast-forward them), and do not commit directly to `prod`.
 - **Workers setup:** `cloudflare.config.ts` returns a separate Worker per mode: `homepage-v3-staging` for
   `--mode staging` and `homepage-v3` otherwise. The environment is fixed at **build** time, so build once per
   environment. In code, use `isStaging` from `src/lib/site.ts`.
@@ -149,6 +150,8 @@ Two permanent environments, one per branch:
   own Cloudflare zones.
 - **Deployment:** Cloudflare's Git integration (Workers Builds), which the owner set up in the Cloudflare
   dashboard. Agents do not deploy, and GitHub Actions has no deploy step or Cloudflare secrets.
+- **Releases:** every push to `prod` gets a tag (`YYYY-MM-DD.N`, UTC) and a GitHub release that lists the commits
+  since the previous one (`tag-release.yml`). It does not wait for the Cloudflare deployment to succeed.
 - **CI:** GitHub Actions runs QA, a build and a deploy dry run on pull requests and on pushes to `main` and
   `prod`.
 - **Canonical domain (SEO):** production serves the content on **one** canonical host. The other

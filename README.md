@@ -46,7 +46,8 @@ pnpm dev
 ## Deployment
 
 Cloudflare builds and deploys each branch: `main` goes to staging and `prod` goes to production. To release,
-merge `main` into `prod`. GitHub Actions runs the checks and a test build, but does not deploy.
+run `./scripts/release-prod.sh`, which fast-forwards `prod` to `main`. GitHub Actions runs the checks and a test
+build, and tags each production release with notes, but does not deploy.
 
 ## Licence and copyright
 
