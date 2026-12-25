@@ -63,6 +63,7 @@ get the owner's approval. Do not start these before the home page is in producti
 - [ ] NomiCam
 - [ ] Finnair (public information only)
 - [x] Get a Room! (approved by the owner, 2026-12-25)
+- [x] Flight randomizer (short story, approved by the owner, 2026-12-25)
 
 ## Phase 6: Live flights (after launch)
 - [ ] `/api/flights` with OpenSky + cache, and its widget

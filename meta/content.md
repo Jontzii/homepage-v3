@@ -92,6 +92,9 @@ NomiCam is now part of Amazon Ring (according to v2).
     Do not link the live URL. **Show it as an archived project** with a GitHub link only (owner's choice,
     2026-12-22). The aviation theme suits an "archived" label well, for example a "RETIRED" stamp on the
     boarding pass.
+  - **Story facts (README and code, read 2026-12-25):** made mostly for the owner's flight simulation hobby.
+    Built alone, 25 December 2023 – 17 January 2024. Relied on an unofficial FlightRadar24 API that it can no
+    longer access. Departure pages were not always sorted by time, so it fetched them all before filtering.
 - **Get a Room!:** a PWA for booking a meeting room on the fly. Source: https://github.com/Get-A-Room/get-a-room
   (public, MIT), read on 2026-12-25 with its final report and poster (`documentation/`).
   - **What it was:** a student project for Vincit (the customer) on Tampere University's software engineering
