@@ -44,8 +44,9 @@
     - name: Energy-sector contractor
       summary: >-
         Worked on the reporting of a customer information system used by many of Finland's largest
-        energy companies, and built a new reporting microservice.
+        energy companies, and helped build a new reporting microservice.
       stack: [.NET, React, Entity Framework, Azure]
+      story: energy-reporting
 
 - id: nomicam
   company: NomiCam

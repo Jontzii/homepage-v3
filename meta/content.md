@@ -93,6 +93,18 @@ AWS."*
   largest energy companies use. Worked on the reporting module of the flagship product, adapted it for a
   new foreign market, and built a new reporting microservice for a new product. .NET, React, Entity
   Framework, Azure.
+  - **From the owner (2026-12-25):** joined the team when starting at Vincit, stayed almost two years (to around
+    December 2023, exact date not remembered). About five to ten people.
+    - The team handled reports for the system's users, and generated the bills (PDFs) sent to consumers. The owner
+      helped make reports in Swedish for the new market.
+    - New product: a micro frontend with embedded Power BI reports, and a microservice. Hardest there: authorization,
+      so that each customer sees only its own reports.
+    - Hardest overall: a large legacy system with a very complex domain, as a fairly junior developer. Learned it
+      mostly by reading the code.
+    - The thesis may be linked from this story. It was theoretical and the client did not act on it. The subject came
+      from a cloud architect at the client, not from the team's work. The client reserved time for it, and the owner
+      presented the progress weekly.
+    - Keep out of the site and this repo: names of the client, its products and its customers, and internal details.
 
 ### NomiCam (total 2 years 10 months, Tampere)
 NomiCam is now part of Amazon Ring. The owner wants the site to say so (2026-12-25).

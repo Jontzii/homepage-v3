@@ -59,7 +59,7 @@ get the owner's approval. Do not start these before the home page is in producti
 - [x] Subpage template: `/work/[slug]`
 - [x] Vincit: JORE4 for HSL (approved by the owner, 2026-12-25)
 - [x] Vincit: Lapland Hotels & Safaris (approved by the owner, 2026-12-25)
-- [ ] Vincit: the energy-sector client, unnamed (the owner chose three Vincit stories, 2026-12-25. The e-sports bot
+- [x] Vincit: the energy-sector client, unnamed (approved by the owner, 2026-12-25. The owner chose three Vincit stories, 2026-12-25. The e-sports bot
   and the payroll software stay as short entries)
 - [x] NomiCam (approved by the owner, 2026-12-25)
 - [ ] Finnair (public information only)
