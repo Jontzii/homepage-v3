@@ -56,11 +56,11 @@
 Interview the owner, record the facts in `meta/content.md` (or `src/content/` once it exists), draft, and
 get the owner's approval. Do not start these before the home page is in production (owner, 2026-12-25).
 - [x] Subpage template: `/projects/[slug]`
-- [ ] Subpage template: `/work/[slug]`
+- [x] Subpage template: `/work/[slug]`
 - [ ] Vincit: JORE4 for HSL
 - [ ] Vincit: Lapland Hotels & Safaris
 - [ ] Vincit: other client projects (choose which ones have enough of a story)
-- [ ] NomiCam
+- [x] NomiCam (approved by the owner, 2026-12-25)
 - [ ] Finnair (public information only)
 - [x] Get a Room! (approved by the owner, 2026-12-25)
 - [x] Flight randomizer (short story, approved by the owner, 2026-12-25)

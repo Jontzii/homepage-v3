@@ -29,6 +29,19 @@ const experience = defineCollection({
   }),
 });
 
+const work = defineCollection({
+  /** Stories about jobs. The file name is the job's id in experience.yaml. */
+  loader: glob({ base: 'src/content/work', pattern: '*.md' }),
+  schema: z.object({
+    name: z.string(),
+    summary: z.string(),
+    role: z.string(),
+    period: z.string(),
+    stack: z.array(z.string()),
+    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+  }),
+});
+
 const projects = defineCollection({
   /** The Markdown body is the project's story. A project without one gets no page of its own. */
   loader: glob({ base: 'src/content/projects', pattern: '*.md' }),
@@ -83,4 +96,4 @@ const certifications = defineCollection({
   }),
 });
 
-export const collections = { experience, projects, education, certifications };
+export const collections = { experience, work, projects, education, certifications };

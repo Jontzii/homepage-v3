@@ -63,17 +63,46 @@ AWS."*
   Framework, Azure.
 
 ### NomiCam (total 2 years 10 months, Tampere)
-NomiCam is now part of Amazon Ring (according to v2).
+NomiCam is now part of Amazon Ring. The owner wants the site to say so (2026-12-25).
+
 - **Software Developer:** September 2020 – February 2022
-  - Maintained NomiCam's MIP software and its plugins (mainly C#). Built a continuous delivery pipeline
-    from scratch with Azure Pipelines.
+  - Maintained NomiCam's MIP software and its plugins (mainly C#). Built a new continuous delivery
+    pipeline with Azure Pipelines. Do not say "from scratch": an old pipeline existed (owner, 2026-12-25).
   - Maintained and co-wrote the frontend and backend of NomiCam Dynamic: React (CRA), and Python with
-    Flask and Socket.io. Dockerised both.
-  - Other: designed and built a remote control for an industrial robot (.NET Core). Designed, built and
-    configured a new internal company network (mainly Unifi).
+    Flask and Socket.io. Dockerised both. The owner took it over when the previous developer left, redid the
+    whole UI in React and rewrote most of the backend. Hard part: the systems were completely offline at
+    customer sites, so things like updates were difficult (owner, 2026-12-25).
+  - Robots (owner, 2026-12-25): built MIP plugins for two. One was made by NomiCam, and the owner also built its
+    .NET Core remote control, which ran on a Raspberry Pi: it moved a camera to a set distance, checked with a
+    distance meter, then told the plugin to continue. LinkedIn calls this one an "industrial robot", which the
+    owner says is a stretch. The other was a real industrial robot arm, moved to predefined x, y, z positions
+    through its official Windows driver.
+  - Other: designed, built and configured a new internal company network (mainly Unifi).
 - **Junior Software Developer:** September 2019 – August 2020
 - **Software Developer Trainee:** May 2019 – August 2019. Developed MIP plugins in C# and wrote the user
   documentation for them.
+
+**Public background for the NomiCam story** (researched 2026-12-25):
+- **Company:** Tampere company specialising in camera image quality, founded in 2016 by five people from the
+  mobile phone camera industry. Tested, benchmarked and tuned cameras, and sold camera lab equipment. It measured
+  Ring's cameras before Amazon acquired it in 2022. Source:
+  https://www.aboutamazon.eu/news/empowering-small-business/nomicam-how-tamperes-camera-expertise-reached-a-global-stage
+- **MIP (Mobile Imaging Playground):** camera test automation software. Controls the camera and the lab
+  instruments, and analyses image quality. Over 300 plugins. First developed by Nokia and Microsoft camera
+  engineers in 2006–2016. Source: archived nomicam.com, `/what-we-offer/mip-camera-software/` (2019) and
+  `/products/` (2021).
+- **DYNAMIC:** a test system for HDR cameras with adjustable light from 1 to 180,000 lux, controlled from a
+  browser UI or a REST API. Source: archived nomicam.com, `/products/` (2021).
+- **The pipeline:** the owner's bachelor's thesis is about MIP (owner, 2026-12-25), but does not name it.
+  - Before: a few releases a month, shared through a network drive or SharePoint, and an old pipeline that was
+    run by hand for each release. No automated tests.
+  - Problem: the build needed old tools that Azure Pipelines did not offer, and newer ones broke compatibility.
+  - Solution: build on the company's own server, controlled by Azure Pipelines, with the rest in Azure. Two
+    small acceptance tests, mandatory pull requests, a new installer tool, and distribution from Azure Blob
+    Storage. The app asks the user before it updates, because test runs can be long.
+- **What the owner learned there (owner, 2026-12-25):** working with live codebases, legacy code and real users,
+  and being the only one responsible for a system. Things you only really learn at work, not at school.
+- The thesis may be linked to NomiCam publicly (owner, 2026-12-25). Leave the missing tests off the page.
 
 ## Education
 - **Tampere University:** Master of Science (Technology), Software Engineering, August 2021 – May 2024.

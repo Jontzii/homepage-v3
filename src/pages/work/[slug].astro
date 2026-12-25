@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Story from '../../layouts/Story.astro';
+
+export const getStaticPaths = (async () => {
+  const stories = await getCollection('work');
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+}) satisfies GetStaticPaths;
+
+const { story } = Astro.props;
+const { data } = story;
+const { Content } = await render(story);
+---
+
+<Story
+  name={data.name}
+  summary={data.summary}
+  back={{ label: 'Back to experience', href: '/#experience' }}
+  facts={[
+    ['Role', data.role],
+    ['When', data.period],
+    ['Built with', data.stack.join(', ')],
+  ]}
+  links={data.links}
+>
+  <Content />
+</Story>

@@ -45,7 +45,7 @@ homepage-v3/
 ├── scripts/                  # sources of og.png and the favicons
 └── src/
     ├── assets/               # images processed at build time
-    ├── content/              # YAML: experience, education, certifications. Markdown: projects/
+    ├── content/              # YAML: experience, education, certifications. Markdown: projects/, work/
     ├── content.config.ts     # Zod schemas
     ├── components/
     │   ├── seo/Head.astro    # title, meta, canonical, Open Graph, JSON-LD
@@ -63,7 +63,8 @@ homepage-v3/
     │   ├── robots.txt.ts     # differs per environment
     │   ├── api/edge.ts       # on-demand Worker route
     │   ├── projects/[slug].astro # a project's story
-    │   ├── work/[slug].astro, live.astro   # planned
+    │   ├── work/[slug].astro     # a job's story
+    │   ├── live.astro            # planned
     └── styles/global.css     # Tailwind v4 @theme tokens and the `flaps` utility
 ```
 
@@ -74,7 +75,9 @@ homepage-v3/
 - `experience` holds the employers, roles and dates. A `work` entry refers to its employer there, so one
   employer can have several stories (Vincit has several client projects).
 - Generate a page, and link to it, only when the entry has a finished story (a non-empty Markdown body).
-- Built: `src/content/projects/*.md` and `src/pages/projects/[slug].astro`. `/work/[slug]` is still planned.
+- Built: `src/content/projects/*.md` and `src/pages/projects/[slug].astro`, `src/content/work/*.md` and
+  `src/pages/work/[slug].astro`. Both use `src/layouts/Story.astro`. A `work` file named after a job's id in
+  `experience.yaml` gets a link in the timeline. Links from single client projects are not built yet.
 
 ## SEO plan
 

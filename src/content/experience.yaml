@@ -54,6 +54,7 @@
     - { title: Junior Software Developer, start: '2019-09', end: '2020-08' }
     - { title: Software Developer Trainee, start: '2019-05', end: '2019-08' }
   summary: >-
-    Maintained the company's MIP software and its plugins, built a continuous delivery pipeline from
-    scratch, and co-wrote the frontend and backend of NomiCam Dynamic.
+    Maintained the company's MIP software and its plugins, built a new continuous delivery pipeline for
+    it, and rebuilt most of the software of the DYNAMIC camera test system. NomiCam is now part of
+    Amazon Ring.
   stack: [C#, .NET Core, React, Python, Flask, Docker, Azure Pipelines]

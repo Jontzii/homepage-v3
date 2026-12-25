@@ -1,10 +1,12 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { formatMonth } from '../../lib/site';
 
 interface Props {
   experience: CollectionEntry<'experience'>[];
 }
+
+const stories = new Set((await getCollection('work')).map(({ id }) => id));
 ---
 
 <div class="route relative">
@@ -38,6 +40,11 @@ interface Props {
         <p class="mt-4 max-w-2xl leading-relaxed">{data.summary}</p>
         {data.stack.length > 0 && (
           <p class="text-muted mt-2 max-w-2xl text-sm">{data.stack.join(', ')}</p>
+        )}
+        {stories.has(id) && (
+          <p class="mt-4">
+            <a href={`/work/${id}/`}>Read the story of {data.company}</a>
+          </p>
         )}
         {data.engagements.length > 0 && (
           <ul class="border-line divide-line mt-6 divide-y border-y">
