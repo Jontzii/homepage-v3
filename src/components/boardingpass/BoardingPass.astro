@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { data } = Astro.props.project;
+const retired = data.status === 'retired';
+---
+
+<article class="bg-card text-card-ink relative flex flex-col overflow-hidden rounded-xl">
+  <div class="flex-1 p-6">
+    <p class="text-card-muted text-sm">Boarding pass</p>
+    <h3 class="mt-1 font-mono text-2xl font-bold">{data.name}</h3>
+    <p class="mt-3 leading-relaxed">{data.summary}</p>
+    <h4 class="text-card-muted mt-5 text-sm">Built with</h4>
+    <p class="mt-1">{data.stack.join(', ')}</p>
+  </div>
+  <div class="pass-stub flex min-h-20 items-center justify-between gap-6 px-6 py-5">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      {retired && (
+        <p class="-rotate-6 rounded border-3 border-[#b3261e] px-3 py-0.5 font-mono text-lg font-bold text-[#b3261e] uppercase">
+          Retired
+        </p>
+      )}
+      {data.status === 'internal' && <p class="font-bold">Internal tool</p>}
+      {data.url && (
+        <a class="text-card-ink font-bold" href={data.url}>
+          Visit {data.name}
+        </a>
+      )}
+      {data.repo && (
+        <a class="text-card-ink font-bold" href={data.repo}>
+          Source on GitHub
+        </a>
+      )}
+    </div>
+    <div class="barcode h-10 w-28 shrink-0" aria-hidden="true"></div>
+  </div>
+</article>
+
+<style>
+  .pass-stub {
+    position: relative;
+    border-top: 2px dashed var(--color-card-muted);
+  }
+
+  /* The notches at each end of the perforation. */
+  .pass-stub::before,
+  .pass-stub::after {
+    content: '';
+    position: absolute;
+    top: -11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-night);
+  }
+
+  .pass-stub::before {
+    left: -10px;
+  }
+
+  .pass-stub::after {
+    right: -10px;
+  }
+
+  .barcode {
+    background:
+      repeating-linear-gradient(to right, currentColor 0 2px, transparent 2px 7px),
+      repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 11px),
+      repeating-linear-gradient(to right, transparent 0 13px, currentColor 13px 17px);
+  }
+</style>

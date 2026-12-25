@@ -1,7 +1,6 @@
 # Architecture
 
-Status: **foundation built** (2026-12-25). The page is a plain version that proves the content pipeline.
-Nothing is deployed yet. Parts that do not exist yet are marked as planned.
+Status: **foundation built** (2026-12-25). The static home page is built. It has no client JavaScript. Nothing is deployed yet. Parts that do not exist yet are marked as planned.
 
 ## Stack
 
@@ -47,9 +46,11 @@ homepage-v3/
     ├── content.config.ts     # Zod schemas
     ├── components/
     │   ├── seo/Head.astro    # title, meta, canonical, Open Graph, JSON-LD
-    │   ├── board/            # planned: split-flap departures board
-    │   ├── flightpath/       # planned: experience timeline
-    │   └── boardingpass/     # planned: project cards
+    │   ├── board/            # departures board (static, the split-flap animation is planned)
+    │   ├── flightpath/       # experience timeline (static, the flight path is planned)
+    │   ├── boardingpass/     # project cards
+    │   ├── logbook/          # education and certifications
+    │   └── contact/          # crew ID card with the photo
     ├── layouts/Base.astro
     ├── lib/site.ts           # identity, links, environment flag
     ├── pages/
@@ -58,7 +59,7 @@ homepage-v3/
     │   ├── robots.txt.ts     # differs per environment
     │   ├── api/              # planned: on-demand Worker routes
     │   ├── work/[slug].astro, projects/[slug].astro, live.astro   # planned, after launch
-    └── styles/global.css     # Tailwind v4 @theme tokens (provisional)
+    └── styles/global.css     # Tailwind v4 @theme tokens and the `flaps` utility
 ```
 
 ### Subpages
@@ -85,6 +86,8 @@ homepage-v3/
 ## Feature implementation notes
 
 ### Split-flap board
+- Built: the cells are a CSS background (the `flaps` utility) behind ordinary monospaced text, so the HTML
+  holds plain words. Set `--cells` to the column width in characters.
 - Server-render the final text. A custom element animates each character cell from the static text on
   hydration (`client:visible` or a plain `<script>`).
 - Under `prefers-reduced-motion: reduce`, skip the animation and show the final text.

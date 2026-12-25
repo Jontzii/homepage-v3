@@ -1,10 +1,10 @@
 # The v2 links for Get a Room! (getaroom.vincit.com and github.com/Vincit/get-a-room) were dead on
-# 2026-12-25, so it has none.
+# 2026-12-25, so it has none. It was never in public use.
 - id: get-a-room
   name: Get a Room!
   order: 1
-  status: active
-  summary: A PWA for booking a meeting room on the fly.
+  status: internal
+  summary: A PWA for booking a meeting room on the fly, built for internal use at Vincit.
   stack: [Google Workspace API, Google Calendar API, Google Cloud Run]
 
 - id: flight-randomizer

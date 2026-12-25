@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatMonth } from '../../lib/site';
+
+interface Props {
+  experience: CollectionEntry<'experience'>[];
+}
+---
+
+<ol class="border-line ml-2 border-l-2">
+  {Astro.props.experience.map(({ id, data }) => (
+    <li id={id} class="relative pb-16 pl-7 last:pb-0 sm:pl-10">
+      <span
+        aria-hidden="true"
+        class:list={[
+          'border-amber absolute top-2 -left-[9px] size-4 rounded-full border-2',
+          data.roles[0]?.end ? 'bg-night' : 'bg-amber',
+        ]}
+      />
+      <h3 class="text-2xl font-bold">{data.company}</h3>
+      <p class="text-muted mt-1">
+        {data.location} <span class="font-mono text-sm">({data.airport})</span>
+      </p>
+      <ul class="mt-3 space-y-1">
+        {data.roles.map((role) => (
+          <li class="flex flex-wrap gap-x-3">
+            <span class="font-bold">{role.title}</span>
+            <span class="text-muted">
+              {formatMonth(role.start)} – {role.end ? formatMonth(role.end) : 'present'}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 max-w-2xl leading-relaxed">{data.summary}</p>
+      {data.stack.length > 0 && (
+        <p class="text-muted mt-2 max-w-2xl text-sm">{data.stack.join(', ')}</p>
+      )}
+      {data.engagements.length > 0 && (
+        <ul class="border-line divide-line mt-6 divide-y border-y">
+          {data.engagements.map((item) => (
+            <li class="grid gap-x-8 gap-y-1 py-4 md:grid-cols-[13rem_1fr]">
+              <h4 class="font-bold">{item.url ? <a href={item.url}>{item.name}</a> : item.name}</h4>
+              <div class="max-w-2xl">
+                <p class="leading-relaxed">{item.summary}</p>
+                <p class="text-muted mt-1 text-sm">{item.stack.join(', ')}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  ))}
+</ol>

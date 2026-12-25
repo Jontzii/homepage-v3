@@ -80,3 +80,8 @@ Newest entries go at the bottom. Format: date, decision, reason, alternatives co
 - Deployments run through the setup in the Cloudflare dashboard (its Git integration). GitHub Actions only
   runs checks. Agents do not deploy.
 - **Reason:** the owner's choice. It was already set up, and two deploy paths would conflict.
+
+## 2026-12-25: Charcoal background with airport-sign yellow
+- **Reason:** the owner likes the yellow and chose charcoal from a side-by-side comparison.
+- **Alternatives:** blue-tinted near-black (the owner did not like it), deep green, slate. Navy was left out
+  because it is too close to the employer's brand colours.

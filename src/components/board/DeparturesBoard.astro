@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  experience: CollectionEntry<'experience'>[];
+}
+
+const rows = Astro.props.experience.map(({ id, data }) => {
+  const latest = data.roles[0]!;
+  const first = data.roles.at(-1)!;
+  return {
+    id,
+    year: first.start.slice(0, 4),
+    company: data.company,
+    role: latest.title,
+    current: !latest.end,
+  };
+});
+---
+
+<div class="border-line bg-panel w-fit max-w-full rounded-lg border p-3 sm:p-6">
+  <table class="font-mono text-[0.72rem] min-[400px]:text-[0.8rem] sm:text-base lg:text-xl">
+    <caption class="text-muted pb-4 text-left font-sans text-sm">Departures</caption>
+    <thead class="text-muted text-left font-sans text-xs">
+      <tr>
+        <th scope="col" class="pb-2 font-normal">
+          Year
+        </th>
+        <th scope="col" class="pb-2 pl-2 font-normal sm:pl-5">
+          Destination
+        </th>
+        <th scope="col" class="hidden pb-2 pl-5 font-normal md:table-cell">
+          Role
+        </th>
+        <th scope="col" class="pb-2 pl-2 font-normal sm:pl-5">
+          Status
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class="group relative">
+          <td class="py-1">
+            <span class="flaps text-ink" style="--cells: 4">
+              {row.year}
+            </span>
+          </td>
+          <th scope="row" class="py-1 pl-2 text-left font-bold sm:pl-5">
+            <a
+              href={`#${row.id}`}
+              class="flaps text-amber no-underline after:absolute after:inset-0 group-hover:text-cyan"
+              style="--cells: 8"
+            >
+              {row.company}
+            </a>
+          </th>
+          <td class="hidden py-1 pl-5 md:table-cell">
+            <span class="flaps text-ink" style="--cells: 18">
+              {row.role}
+            </span>
+          </td>
+          <td class="py-1 pl-2 sm:pl-5">
+            <span
+              class:list={['flaps', row.current ? 'text-amber' : 'text-muted']}
+              style="--cells: 12"
+            >
+              {row.current ? 'Now boarding' : 'Departed'}
+            </span>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

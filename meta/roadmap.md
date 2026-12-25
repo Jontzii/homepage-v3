@@ -21,13 +21,13 @@
 - [x] Base layout, SEO head component, JSON-LD, sitemap, robots.txt
 
 ## Phase 2: Core sections (static, before any animation)
-- [ ] Hero / departures board (static text)
-- [ ] Experience timeline (must look finished without the flight path)
-- [ ] Projects as boarding passes
-- [ ] Education and certifications logbook
-- [ ] Contact
-- [ ] Themed 404 page
-- [ ] Design tokens: palette, type and spacing finalised
+- [x] Hero / departures board (static text)
+- [x] Experience timeline (must look finished without the flight path)
+- [x] Projects as boarding passes
+- [x] Education and certifications logbook
+- [x] Contact
+- [x] Themed 404 page
+- [x] Design tokens: palette, type and spacing
 
 ## Phase 3: Motion and polish
 - [ ] Split-flap animation (reduced-motion safe)
@@ -67,13 +67,12 @@ get the owner's approval. Do not start these before the home page is in producti
 - [ ] Finnish-language version? (not discussed yet)
 
 ## Open questions
-- Final colour palette and fonts. The current ones are provisional (B612 Mono and Inter).
-- Get a Room!: the v2 links were dead on 2026-12-25 (the site does not respond, and the GitHub repo returns
-  404). Is it still in use, and is there a working link?
-- Profile photo placement: a "crew ID" card in the contact section is proposed. The owner confirms it on
-  staging. The photo is in `src/assets/profile.jpg` (the owner's 2026 photo, 1200 px, metadata removed).
+- Profile photo placement: a "crew ID" card in the contact section is proposed. It is built, and the
+  owner confirms it on review. The photo is in `src/assets/profile.jpg` (the owner's 2026 photo, 1200 px, metadata removed).
 
 ### Answered
+- 2026-12-25: Get a Room! was never in public use, and is probably used internally at Vincit. The site labels
+  it as an internal tool, with no links (the v2 links are dead).
 - 2026-12-25: Contact is links only (GitHub, LinkedIn). No public email. LinkedIn is the way to message.
 - 2026-12-25: The side projects are Get a Room! and Flight randomizer (archived). There are no newer ones.
 - 2026-12-22: Flight randomizer appears as an archived project, with a GitHub link only.

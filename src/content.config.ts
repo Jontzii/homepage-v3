@@ -9,6 +9,8 @@ const experience = defineCollection({
   schema: z.object({
     company: z.string(),
     location: z.string(),
+    /** IATA code of the nearest airport. */
+    airport: z.string().length(3),
     /** Newest first. */
     roles: z.array(z.object({ title: z.string(), start: month, end: month.optional() })).min(1),
     summary: z.string(),
@@ -32,7 +34,7 @@ const projects = defineCollection({
   schema: z.object({
     name: z.string(),
     order: z.number(),
-    status: z.enum(['active', 'retired']),
+    status: z.enum(['active', 'internal', 'retired']),
     summary: z.string(),
     stack: z.array(z.string()),
     url: z.url().optional(),

@@ -93,7 +93,8 @@ NomiCam is now part of Amazon Ring (according to v2).
     2026-12-22). The aviation theme suits an "archived" label well, for example a "RETIRED" stamp on the
     boarding pass.
 - **Get a Room!:** a PWA for booking a meeting room on the fly, using Google Workspace and Google Calendar
-  APIs. Runs on Google Cloud Run. https://getaroom.vincit.com · https://github.com/Vincit/get-a-room
+  APIs. Runs on Google Cloud Run. Never in public use, probably used internally at Vincit (owner, 2026-12-25).
+  Both links were dead on 2026-12-25: https://getaroom.vincit.com · https://github.com/Vincit/get-a-room
 
 ## Interests and hobbies
 - Professional interests: payment systems, the aviation industry, cloud computing and architecture,

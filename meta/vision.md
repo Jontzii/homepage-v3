@@ -14,13 +14,11 @@ language: departure boards, flight paths, boarding passes, ATC and flight-deck t
 **Do not use real airline branding** (see AGENTS.md). Think "airport wayfinding and avionics", not "an
 airline's website".
 
-### Mood and visual language (initial direction, not final)
+### Mood and visual language
 
-- Dark background, like a night-time airport or a flight deck. Contrast must meet WCAG AA.
-- Accent colours from airport signage and avionics: departure-board amber or yellow on near-black, and a
-  cyan or green "glass cockpit" colour for interactive elements. The final palette is still open.
-- Type: a monospaced or split-flap-style face for board and data elements, and a clean sans for body
-  text. Self-host the fonts.
+- Neutral charcoal background with airport-sign yellow, and cyan for links and buttons (chosen 2026-12-25).
+  Contrast must meet WCAG AA. The tokens are in `src/styles/global.css`.
+- Type: B612 Mono for the board and names, and Inter for body text. Both are self-hosted.
 - Small details: ICAO and IATA codes, flight-level and heading style labels, a runway-marking style for
   section dividers.
 

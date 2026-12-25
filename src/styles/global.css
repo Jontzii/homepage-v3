@@ -1,14 +1,18 @@
 @import 'tailwindcss';
 
-/* Provisional tokens. The palette, type and spacing are finalised in phase 2. */
 @theme {
-  --color-night: #0b0e14;
-  --color-panel: #141924;
-  --color-line: #2a3040;
-  --color-ink: #e8ebf2;
-  --color-muted: #a3abbd;
+  --color-night: #1a1b1d;
+  --color-panel: #111213;
+  --color-flap: #26282b;
+  --color-line: #3d4044;
+  --color-ink: #f0f0ee;
+  --color-muted: #b1b3b5;
   --color-amber: #ffc233;
   --color-cyan: #5fd4f4;
+  /* Boarding passes and the crew card: dark text on a light card. */
+  --color-card: #ececea;
+  --color-card-ink: #1a1b1d;
+  --color-card-muted: #53565a;
 }
 
 @theme inline {
@@ -22,6 +26,16 @@
     @apply bg-night font-sans text-ink;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
   a {
     @apply text-cyan underline underline-offset-4;
   }
@@ -29,4 +43,30 @@
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-cyan;
   }
+}
+
+/*
+ * A run of split-flap cells drawn behind ordinary text. The text is monospaced, so every character
+ * lands in its own cell. Set --cells to the number of cells to draw.
+ */
+@utility flaps {
+  --gap: 0.3em;
+  --cell: calc(1ch + var(--gap));
+  display: block;
+  width: calc(var(--cells) * var(--cell));
+  padding-block: 0.3em;
+  text-indent: calc(var(--gap) / 2 - 1px);
+  letter-spacing: var(--gap);
+  line-height: 1.2;
+  white-space: nowrap;
+  /* Without this, rounded glyph widths make long rows drift off their cells. */
+  text-rendering: geometricPrecision;
+  text-transform: uppercase;
+  background:
+    linear-gradient(var(--color-night), var(--color-night)) 0 50% / 100% 1px no-repeat,
+    repeating-linear-gradient(
+      to right,
+      var(--color-flap) 0 calc(var(--cell) - 2px),
+      transparent calc(var(--cell) - 2px) var(--cell)
+    );
 }

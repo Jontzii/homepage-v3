@@ -1,7 +1,9 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import { Font } from 'astro:assets';
+import SiteHeader from '../components/SiteHeader.astro';
 import Head from '../components/seo/Head.astro';
+import { person } from '../lib/site';
 import '../styles/global.css';
 
 type Props = ComponentProps<typeof Head>;
@@ -12,18 +14,24 @@ type Props = ComponentProps<typeof Head>;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0e14" />
+    <meta name="theme-color" content="#1a1b1d" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-b612-mono" />
     <Font cssVariable="--font-inter" />
     <Head {...Astro.props} />
   </head>
   <body>
-    <a href="#main" class="bg-panel sr-only p-3 focus:not-sr-only focus:absolute">
+    <a href="#main" class="bg-panel sr-only p-3 focus:not-sr-only focus:absolute focus:z-20">
       Skip to content
     </a>
-    <main id="main" class="mx-auto max-w-3xl px-6 py-16">
+    <SiteHeader />
+    <main id="main" class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
       <slot />
     </main>
+    <footer class="border-line text-muted border-t">
+      <p class="mx-auto max-w-5xl px-4 py-8 text-sm sm:px-6">
+        {person.name}, {person.location}
+      </p>
+    </footer>
   </body>
 </html>

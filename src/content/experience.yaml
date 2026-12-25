@@ -1,6 +1,7 @@
 - id: finnair
   company: Finnair
   location: Helsinki
+  airport: HEL
   roles:
     - { title: Software Engineer, start: '2026-02' }
   summary: >-
@@ -11,6 +12,7 @@
 - id: vincit
   company: Vincit
   location: Tampere
+  airport: TMP
   roles:
     - { title: Software Developer, start: '2022-03', end: '2026-01' }
   summary: Full-stack development in client projects, from public transport to e-commerce.
@@ -46,6 +48,7 @@
 - id: nomicam
   company: NomiCam
   location: Tampere
+  airport: TMP
   roles:
     - { title: Software Developer, start: '2020-09', end: '2022-02' }
     - { title: Junior Software Developer, start: '2019-09', end: '2020-08' }
