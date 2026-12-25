@@ -40,7 +40,7 @@ homepage-v3/
 ├── wrangler.jsonc            # Worker name, assets, KV bindings, routes/custom domain
 ├── public/                   # robots.txt, favicons, static OG fallback
 └── src/
-    ├── content/              # content collections: experience, projects, education, certifications
+    ├── content/              # content collections: experience, work, projects, education, certifications
     ├── content.config.ts     # Zod schemas
     ├── components/
     │   ├── board/            # split-flap departures board
@@ -51,9 +51,21 @@ homepage-v3/
     ├── layouts/
     ├── pages/
     │   ├── index.astro
+    │   ├── work/[slug].astro
+    │   ├── projects/[slug].astro
+    │   ├── live.astro        # after launch
+    │   ├── 404.astro
     │   └── api/              # on-demand Worker routes
     └── styles/global.css     # Tailwind v4 @theme tokens
 ```
+
+### Subpages
+
+- `/work/[slug]` and `/projects/[slug]` are prerendered from the `work` and `projects` collections. The
+  short summary lives in the frontmatter (used on the home page) and the story in the Markdown body.
+- `experience` holds the employers, roles and dates. A `work` entry refers to its employer there, so one
+  employer can have several stories (Vincit has several client projects).
+- Generate a page, and link to it, only when the entry has a finished story.
 
 ## SEO plan
 

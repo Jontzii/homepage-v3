@@ -46,3 +46,27 @@ Newest entries go at the bottom. Format: date, decision, reason, alternatives co
 - **Reason:** the owner's choice. It is privacy-friendly, needs no cookie banner, and it is already on the
   hosting platform.
 - **Rule:** add nothing to the site that sets cookies.
+
+## 2026-12-25: Home page overview plus subpages, not a single page
+- The home page gives a brief version of everything. The details move to `/work/[slug]`,
+  `/projects/[slug]` and `/live`. See "Site structure" in vision.md.
+- **Reason:** the owner has enough material for stories about most positions and projects. The home page
+  stays quick to read, and each story can go deep and rank in search for its own topic.
+- **Alternatives:** a single page (too long, or too shallow); splitting every section into its own page
+  (education and contact are too thin, and visitors would need to click for the basics).
+
+## 2026-12-25: Write the stories through interviews with the owner
+- An agent asks questions and challenges the answers, then drafts the story from them. The owner approves
+  the text before it is published.
+- **Reason:** the owner's choice. It gets the real details out without anyone inventing them.
+
+## 2026-12-25: Launch the home page before writing the stories
+- The home page goes to production first. The story subpages and their templates come after launch.
+- **Reason:** the owner's choice. It replaces the outdated v2 sooner.
+
+## 2026-12-25: Live flights after launch, and the flight path is an experiment
+- `/api/flights` and `/live` come after launch. The colo badge stays in the launch scope, in the footer.
+- The experience section ships as a static timeline. The flight-path animation is added on top only if the
+  prototype convinces the owner.
+- **Reason:** live flights add an external API, credentials and caching. The flight path may not work out
+  visually, so the launch must not depend on it.
