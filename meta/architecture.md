@@ -154,6 +154,9 @@ Two permanent environments, one per branch:
   since the previous one (`tag-release.yml`). It does not wait for the Cloudflare deployment to succeed.
 - **CI:** GitHub Actions runs QA, a build and a deploy dry run on pull requests and on pushes to `main` and
   `prod`.
+- **Security scanning:** CodeQL (GitHub's default setup, so there is no workflow file; it covers TypeScript,
+  JavaScript and the Actions workflows, but not `.astro` files), Dependabot alerts and security updates, and secret
+  scanning with push protection. All are set in the repo's GitHub settings.
 - **Canonical domain (SEO):** production serves the content on **one** canonical host. The other
   production domains 301-redirect to it, keeping the path, through Cloudflare redirect rules or the
   Worker. The canonical host is **`https://joonashiltunen.fi`** (confirmed by the owner on 2026-12-22,
