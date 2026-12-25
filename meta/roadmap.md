@@ -68,6 +68,11 @@ get the owner's approval. Do not start these before the home page is in producti
 - [x] Flight randomizer (short story, approved by the owner, 2026-12-25)
 - [x] Update the owner's LinkedIn profile from the finished stories (done by the owner, 2026-12-25)
 
+## SEO improvements (2026-12-26)
+- [x] Search titles for the stories (approved by the owner, 2026-12-26)
+- [x] `Article` data, dates and a share image for each story
+- [x] Credentials, `dateModified`, YouTube and Instagram in the home page's JSON-LD, `lastmod` in the sitemap
+
 ## Phase 6: Not decided
 The next feature has not been chosen. The candidates are in "Possible ideas for the future" in
 [vision.md](vision.md). Live flights were planned here, but went back to `maybe` on 2026-12-25.

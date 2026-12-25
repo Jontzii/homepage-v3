@@ -1,6 +1,9 @@
 ---
 # The hosted version is gone (flights.jontzi.com, retired in December 2026). Do not link to it.
 name: Flight randomizer
+seoTitle: 'Flight randomizer for flight simulators'
+published: '2026-12-25'
+shareImage: ../../assets/share/flight-randomizer.png
 order: 2
 status: retired
 summary: >-

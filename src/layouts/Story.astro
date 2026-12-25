@@ -1,9 +1,14 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { person } from '../lib/site';
 import Base from './Base.astro';
 
 interface Props {
   name: string;
+  seoTitle: string;
+  published: string;
+  updated?: string;
+  shareImage: ImageMetadata;
   summary: string;
   back: { label: string; href: string };
   /** Facts without a value are left out. */
@@ -11,7 +16,7 @@ interface Props {
   links: { label: string; url: string }[];
 }
 
-const { name, summary, back, links } = Astro.props;
+const { name, seoTitle, published, updated, shareImage, summary, back, links } = Astro.props;
 const facts = Astro.props.facts.filter(([, value]) => value);
 
 const siteUrl = new URL('/', Astro.site).href;
@@ -20,13 +25,22 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'WebPage',
-      '@id': pageUrl,
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
       url: pageUrl,
-      name,
+      mainEntityOfPage: pageUrl,
+      headline: seoTitle,
       description: summary,
+      image: new URL(shareImage.src, Astro.site).href,
+      datePublished: published,
+      dateModified: updated ?? published,
       inLanguage: 'en',
-      isPartOf: { '@id': `${siteUrl}#website` },
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}#website`,
+        name: person.name,
+        url: siteUrl,
+      },
       author: { '@type': 'Person', '@id': `${siteUrl}#person`, name: person.name, url: siteUrl },
     },
     {
@@ -40,7 +54,16 @@ const jsonLd = {
 };
 ---
 
-<Base title={`${name} | ${person.name}`} description={summary} jsonLd={jsonLd}>
+<Base
+  title={`${seoTitle} | ${person.name}`}
+  description={summary}
+  jsonLd={jsonLd}
+  image={{
+    src: shareImage.src,
+    alt: `${name}, a story by ${person.name}, above an airport departures board`,
+  }}
+  article={{ published, updated }}
+>
   <article>
     <a href={back.href}>{back.label}</a>
     <h1 class="mt-6 font-mono text-4xl font-bold sm:text-6xl">{name}</h1>

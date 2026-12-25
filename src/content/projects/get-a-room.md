@@ -2,6 +2,9 @@
 # The repo is the original student version. Vincit's later internal version is not public, so do not
 # describe it. There is no live URL: getaroom.vincit.com was dead on 2026-12-25.
 name: Get a Room!
+seoTitle: 'Get a Room! Meeting room booking app'
+published: '2026-12-25'
+shareImage: ../../assets/share/get-a-room.png
 order: 1
 status: internal
 summary: >-

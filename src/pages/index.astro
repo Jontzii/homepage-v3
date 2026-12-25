@@ -9,6 +9,7 @@ import CrewCard from '../components/contact/CrewCard.astro';
 import Timeline from '../components/flightpath/Timeline.astro';
 import Logbook from '../components/logbook/Logbook.astro';
 import Base from '../layouts/Base.astro';
+import { homeUpdated } from '../lib/dates';
 import { person } from '../lib/site';
 
 const start = (job: CollectionEntry<'experience'>) => job.data.roles[0]?.start ?? '';
@@ -25,6 +26,11 @@ const description = `${person.name} is a software engineer in Helsinki, working 
 const photo = await getImage({ src: profilePhoto, width: 800, format: 'jpg' });
 const siteUrl = new URL('/', Astro.site).href;
 const personId = `${siteUrl}#person`;
+const university = {
+  '@type': 'CollegeOrUniversity',
+  name: 'Tampere University',
+  url: 'https://www.tuni.fi/en',
+};
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -44,6 +50,7 @@ const jsonLd = {
       description,
       inLanguage: 'en',
       isPartOf: { '@id': `${siteUrl}#website` },
+      dateModified: homeUpdated,
       mainEntity: { '@id': personId },
     },
     {
@@ -54,8 +61,23 @@ const jsonLd = {
       url: siteUrl,
       image: new URL(photo.src, Astro.site).href,
       jobTitle: person.jobTitle,
-      worksFor: { '@type': 'Organization', name: person.employer },
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Tampere University' },
+      worksFor: { '@type': 'Organization', name: person.employer, url: person.employerUrl },
+      alumniOf: university,
+      hasCredential: [
+        ...education.map(({ data }) => ({
+          '@type': 'EducationalOccupationalCredential',
+          name: `${data.degree}, ${data.field}`,
+          credentialCategory: 'degree',
+          recognizedBy: university,
+        })),
+        ...certifications.map(({ data }) => ({
+          '@type': 'EducationalOccupationalCredential',
+          name: data.name,
+          credentialCategory: 'certification',
+          recognizedBy: { '@type': 'Organization', name: data.issuer },
+          url: data.url,
+        })),
+      ],
       address: { '@type': 'PostalAddress', addressLocality: 'Helsinki', addressCountry: 'FI' },
       knowsLanguage: ['fi', 'en'],
       knowsAbout: [
@@ -66,7 +88,7 @@ const jsonLd = {
         'Cloud computing',
         'E-commerce',
       ],
-      sameAs: [person.github, person.linkedin],
+      sameAs: [person.github, person.linkedin, person.youtube, person.instagram],
     },
   ],
 };

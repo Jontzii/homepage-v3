@@ -1,7 +1,9 @@
 <!doctype html>
 <!--
-  Source of public/og.png (1200 x 630). After a change, render it again with headless Chrome:
+  Source of the share images (1200 x 630): public/og.png, and src/assets/share/<story>.png with ?story=<story>.
+  After a change, render them again with headless Chrome:
   chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png scripts/og-image.html
+  For a story, use the full address: "file://$PWD/scripts/og-image.html?story=jore4"
 -->
 <html lang="en">
   <meta charset="utf-8" />
@@ -51,6 +53,17 @@
       background: linear-gradient(#111213, #111213) 0 50% / 100% 1px no-repeat #26282b;
       text-align: center;
     }
+    .story {
+      display: flex;
+      flex-direction: column;
+    }
+    .story h1 {
+      font-size: 80px;
+      line-height: 1.15;
+    }
+    .story .board {
+      margin-top: auto;
+    }
     .amber {
       color: #ffc233;
     }
@@ -65,11 +78,28 @@
   <p>Software Engineer at Finnair</p>
   <div class="board"></div>
   <script>
-    const rows = [
+    // Story file name: [heading, year it started, company or PROJECT, status]
+    const stories = {
+      jore4: ['JORE4 for HSL', '2025', 'VINCIT', 'DEPARTED'],
+      'lapland-hotels-safaris': ['Lapland Hotels & Safaris', '2024', 'VINCIT', 'DEPARTED'],
+      'energy-reporting': ['Reporting for energy companies', '2022', 'VINCIT', 'DEPARTED'],
+      nomicam: ['NomiCam', '2019', 'NOMICAM', 'DEPARTED'],
+      'get-a-room': ['Get a Room!', '2021', 'PROJECT', 'INTERNAL TOOL'],
+      'flight-randomizer': ['Flight randomizer', '2023', 'PROJECT', 'RETIRED'],
+    };
+    const story = stories[new URLSearchParams(location.search).get('story')];
+    let rows = [
       ['2026', 'FINNAIR', 'NOW BOARDING', 'amber'],
       ['2022', 'VINCIT', 'DEPARTED', 'muted'],
       ['2019', 'NOMICAM', 'DEPARTED', 'muted'],
     ];
+    if (story) {
+      const [heading, ...row] = story;
+      document.body.className = 'story';
+      document.querySelector('h1').textContent = heading;
+      document.querySelector('p').textContent = 'Joonas Hiltunen';
+      rows = [[...row, 'muted']];
+    }
     const field = (text, length, style) =>
       `<div class="field ${style}">${[...text.padEnd(length)].map((c) => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>`;
     document.querySelector('.board').innerHTML = rows

@@ -15,6 +15,10 @@ const { Content } = await render(story);
 
 <Story
   name={data.name}
+  seoTitle={data.seoTitle}
+  published={data.published}
+  updated={data.updated}
+  shareImage={data.shareImage}
   summary={data.summary}
   back={{ label: 'Back to experience', href: '/#experience' }}
   facts={[

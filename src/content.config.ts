@@ -3,6 +3,16 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use a quoted "YYYY-MM"');
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use a quoted "YYYY-MM-DD"');
+
+/** Search and sharing data that every story page needs. */
+const storySeo = {
+  /** For search results and shared links. The visible heading is `name`. */
+  seoTitle: z.string(),
+  published: day,
+  /** Set when the story's content changes. The sitemap uses it too. */
+  updated: day.optional(),
+};
 
 const experience = defineCollection({
   loader: file('src/content/experience.yaml'),
@@ -34,15 +44,18 @@ const experience = defineCollection({
 const work = defineCollection({
   /** Stories about jobs. A file named after a job in experience.yaml is that job's story. */
   loader: glob({ base: 'src/content/work', pattern: '*.md' }),
-  schema: z.object({
-    name: z.string(),
-    summary: z.string(),
-    role: z.string(),
-    period: z.string(),
-    team: z.string().optional(),
-    stack: z.array(z.string()),
-    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      ...storySeo,
+      shareImage: image(),
+      summary: z.string(),
+      role: z.string(),
+      period: z.string(),
+      team: z.string().optional(),
+      stack: z.array(z.string()),
+      links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    }),
 });
 
 const projects = defineCollection({
@@ -51,6 +64,8 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      ...storySeo,
+      shareImage: image(),
       order: z.number(),
       status: z.enum(['active', 'internal', 'retired']),
       summary: z.string(),

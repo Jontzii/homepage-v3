@@ -1,6 +1,9 @@
 ---
 # The client's name is not public. Do not name it, its products or its customers here.
 name: Reporting for energy companies
+seoTitle: 'Energy billing and reporting software'
+published: '2026-12-25'
+shareImage: ../../assets/share/energy-reporting.png
 summary: >-
   My first project at Vincit: bills and reports in a large customer information system, and later a thesis about
   where to host it.

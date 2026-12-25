@@ -15,6 +15,8 @@ Do not add claims that are not here. Ask the owner instead.
 - **Location:** Helsinki, Uusimaa, Finland
 - **Languages:** Finnish, English
 - **Links:** https://joonashiltunen.fi · https://github.com/Jontzii · https://www.linkedin.com/in/joohiltunen/
+- **Other profiles, only in the JSON-LD `sameAs`** (owner, 2026-12-26): https://www.youtube.com/@jontzi ·
+  https://www.instagram.com/jontzii/. The contact section stays GitHub and LinkedIn only.
 - **Top skills (LinkedIn):** Airline payments, Aviation, Payment Systems
 
 ## Summary (LinkedIn wording, can be rewritten for the site)

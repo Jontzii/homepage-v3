@@ -1,5 +1,8 @@
 ---
 name: NomiCam
+seoTitle: 'Camera test lab software at NomiCam'
+published: '2026-12-25'
+shareImage: ../../assets/share/nomicam.png
 summary: >-
   Almost three years of software for camera test labs: from a summer trainee writing plugins to rebuilding a whole
   test system.

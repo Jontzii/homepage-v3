@@ -84,10 +84,16 @@ homepage-v3/
 
 - Static HTML for all content, semantic landmarks, one `<h1>`, and logical heading order.
 - `<title>`, meta description and canonical URL on every page. `lang="en"`.
-- JSON-LD: `WebSite`, `ProfilePage` and `Person` (with photo, nickname, employer, topics and `sameAs` links).
+- JSON-LD on the home page: `WebSite`, `ProfilePage` and `Person` (with photo, nickname, employer, degrees and
+  certificate, topics and `sameAs` links). On stories: `Article` and `BreadcrumbList`.
+- Stories need `seoTitle`, `published` and `shareImage` in their frontmatter. `seoTitle` is for search results and
+  shared links, and the heading stays `name`. Set `updated` when a story's content changes.
+- Content dates are set by hand, never at build time: `homeUpdated` in `src/lib/dates.ts` for the home page, and
+  the frontmatter for stories. They feed the JSON-LD and the sitemap's `lastmod`.
 - `@astrojs/sitemap` and `robots.txt`.
-- Open Graph and Twitter cards. The OG image is a static file, `public/og.png`. Its source is
-  `scripts/og-image.html`, which says how to render it again. Update it when the job or the board changes.
+- Open Graph and Twitter cards. The share images are static files: `public/og.png` for the home page and
+  `src/assets/share/<story>.png` for each story. The source of all of them is `scripts/og-image.html`, which says
+  how to render them. Update them when the job, the board or a story's name changes.
 - Performance budget: Lighthouse 100 on every category. LCP comes from text, not an animation. Self-hosted
   fonts with `font-display: swap`. Optimised images through `astro:assets`.
 - One canonical production host. The other domains 301-redirect to it, and staging is `noindex` (see

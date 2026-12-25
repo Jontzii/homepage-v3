@@ -1,5 +1,8 @@
 ---
 name: Lapland Hotels & Safaris
+seoTitle: 'Booking engine for Lapland Hotels & Safaris'
+published: '2026-12-25'
+shareImage: ../../assets/share/lapland-hotels-safaris.png
 summary: >-
   Two new websites for travelling to Lapland, one for hotels and one for safaris, and the booking engine behind them.
 role: Full-stack developer at Vincit, mostly on the booking engine

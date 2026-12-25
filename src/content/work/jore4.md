@@ -1,5 +1,8 @@
 ---
 name: JORE4 for HSL
+seoTitle: "JORE4: HSL's public transport registry"
+published: '2026-12-25'
+shareImage: ../../assets/share/jore4.png
 summary: >-
   Helping build the new master database of public transport in the Helsinki region, where every stop has a past and a
   future.
