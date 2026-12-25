@@ -6,7 +6,7 @@
     - { title: Software Engineer, start: '2026-02' }
   summary: >-
     I work in the payments team, on the part customers see: the payment page, and the backend that
-    takes the payment and tells the shop about the purchase. Lately I've specialised in mobile
+    takes the payment and tells the shop about the purchase. Lately I've mostly worked on mobile
     wallets. I rolled out a new version of Apple Pay, and added Google Pay as a new way to pay on
     the website.
 
