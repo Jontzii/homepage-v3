@@ -14,7 +14,7 @@ const entries = [
     dates: `${formatMonth(data.start)} – ${formatMonth(data.end)}`,
     title: `${data.degree}, ${data.field}`,
     from: data.school,
-    details: data.details,
+    thesis: data.thesis,
     url: undefined,
   })),
   ...certifications.map(({ data }) => ({
@@ -22,7 +22,7 @@ const entries = [
     dates: formatMonth(data.date),
     title: data.name,
     from: data.issuer,
-    details: undefined,
+    thesis: undefined,
     url: data.url,
   })),
 ].sort((a, b) => b.end.localeCompare(a.end));
@@ -35,7 +35,15 @@ const entries = [
       <div>
         <h3 class="font-bold">{entry.title}</h3>
         <p class="text-muted">{entry.from}</p>
-        {entry.details && <p class="mt-2">{entry.details}</p>}
+        {entry.thesis && (
+          <p class="mt-2">
+            {entry.thesis.label}:{' '}
+            <a href={entry.thesis.url} hreflang={entry.thesis.lang} lang={entry.thesis.lang}>
+              {entry.thesis.title}
+            </a>
+            {entry.thesis.translation && ` (${entry.thesis.translation})`}
+          </p>
+        )}
         {entry.url && (
           <p class="mt-2">
             <a href={entry.url}>Verify the certificate</a>

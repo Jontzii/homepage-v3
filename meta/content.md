@@ -77,9 +77,12 @@ NomiCam is now part of Amazon Ring (according to v2).
 
 ## Education
 - **Tampere University:** Master of Science (Technology), Software Engineering, August 2021 – May 2024.
-  Grade "Very good" for the thesis. Major: software, web and cloud. Thesis: a comparison of cloud
-  platforms for hosting microservices.
+  Grade "Very good" for the thesis. Major: software, web and cloud. Thesis:
+  "Comparison of cloud platforms for hosting microservices: Determining the best cloud platform for microservice
+  hosting by costs and maintainability", https://trepo.tuni.fi/handle/10024/156041 (compares AWS and Azure).
 - **Tampere University:** Bachelor of Science, Computer Science, August 2018 – September 2022.
+  Thesis, in Finnish: "Jatkuvan toimituksen lisääminen ohjelmistoon" (adding continuous delivery to a software
+  product, with Azure Pipelines), https://trepo.tuni.fi/handle/10024/140606
 
 ## Certifications
 - **Microsoft Certified: Azure Fundamentals** (Microsoft, February 2024). Credential ID 413A181C942BAC00.

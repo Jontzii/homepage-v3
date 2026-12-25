@@ -58,7 +58,17 @@ const education = defineCollection({
     field: z.string(),
     start: month,
     end: month,
-    details: z.string().optional(),
+    thesis: z
+      .object({
+        label: z.string(),
+        title: z.string(),
+        /** Language of the thesis and its title. */
+        lang: z.string().default('en'),
+        /** English translation of the title. */
+        translation: z.string().optional(),
+        url: z.url(),
+      })
+      .optional(),
   }),
 });
 

@@ -4,7 +4,10 @@
   field: Software Engineering
   start: '2021-08'
   end: '2024-05'
-  details: 'Thesis: a comparison of cloud platforms for hosting microservices.'
+  thesis:
+    label: Master's thesis
+    title: Comparison of cloud platforms for hosting microservices
+    url: https://trepo.tuni.fi/handle/10024/156041
 
 - id: bsc
   school: Tampere University
@@ -12,3 +15,9 @@
   field: Computer Science
   start: '2018-08'
   end: '2022-09'
+  thesis:
+    label: Bachelor's thesis, in Finnish
+    title: Jatkuvan toimituksen lisääminen ohjelmistoon
+    lang: fi
+    translation: Adding continuous delivery to a software product
+    url: https://trepo.tuni.fi/handle/10024/140606
