@@ -88,3 +88,8 @@ Newest entries go at the bottom. Format: date, decision, reason, alternatives co
 
 ## 2026-12-25: Static OG image instead of generating it at build time
 - **Reason:** it changes only when the job changes, so a build-time generator would add dependencies for little.
+
+## 2026-12-25: MIT for the code, copyright for the personal content
+- The photo, the personal texts, the share image and the favicons are not under the MIT licence. The notice is in
+  `README.md`.
+- **Reason:** the owner's choice. The repo is public, and MIT alone would let anyone reuse them.
