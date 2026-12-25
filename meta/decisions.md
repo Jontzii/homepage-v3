@@ -47,6 +47,11 @@ Newest entries go at the bottom. Format: date, decision, reason, alternatives co
   hosting platform.
 - **Rule:** add nothing to the site that sets cookies.
 
+## 2026-12-25: The Finnair entry may go beyond LinkedIn
+- The home page describes the owner's own payment and wallet work in more detail than LinkedIn does. The owner
+  approved this, and will update LinkedIn from the site's texts.
+- Still only what customers can already see or use: no internal systems, team structure or unreleased features.
+
 ## 2026-12-25: Home page overview plus subpages, not a single page
 - The home page gives a brief version of everything. The details move to `/work/[slug]`,
   `/projects/[slug]` and `/live`. See "Site structure" in vision.md.

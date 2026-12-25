@@ -5,9 +5,16 @@
   roles:
     - { title: Software Engineer, start: '2026-02' }
   summary: >-
-    Part of the payments team responsible for the digital checkout process. The work focuses on the
-    functionality and reliability of the payment page and the background processes related to
-    airline payments.
+    I work in the payments team, on the part customers see: the payment page, and the backend that
+    takes the payment and tells the shop about the purchase. Lately I've specialised in mobile
+    wallets. I rolled out a new version of Apple Pay, and added Google Pay as a new way to pay on
+    the website.
+
+    Paying looks simple from the outside. What surprised me, and what I enjoy most, is how much goes
+    on behind that one button. It also feels good to work on a product that is our own.
+
+    And for an avgeek like me, seeing an airline from the inside is a dream come true.
+  stack: [TypeScript, React, AWS Lambda, Java, Playwright]
 
 - id: vincit
   company: Vincit
@@ -41,7 +48,7 @@
         Maintained and developed the software that calculates bonuses, with integrations to several
         other systems.
       stack: [React, Express.js, TypeScript, AWS]
-    - name: Energy-sector contractor
+    - name: Reporting for energy companies
       summary: >-
         Worked on the reporting of a customer information system used by many of Finland's largest
         energy companies, and helped build a new reporting microservice.

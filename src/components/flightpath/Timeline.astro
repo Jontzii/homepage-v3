@@ -37,7 +37,9 @@ const stories = new Set((await getCollection('work')).map(({ id }) => id));
             </li>
           ))}
         </ul>
-        <p class="mt-4 max-w-2xl leading-relaxed">{data.summary}</p>
+        {data.summary.split('\n').map((paragraph) => (
+          <p class="mt-4 max-w-2xl leading-relaxed">{paragraph}</p>
+        ))}
         {data.stack.length > 0 && (
           <p class="text-muted mt-2 max-w-2xl text-sm">{data.stack.join(', ')}</p>
         )}

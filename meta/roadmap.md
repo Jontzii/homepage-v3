@@ -62,9 +62,11 @@ get the owner's approval. Do not start these before the home page is in producti
 - [x] Vincit: the energy-sector client, unnamed (approved by the owner, 2026-12-25. The owner chose three Vincit stories, 2026-12-25. The e-sports bot
   and the payroll software stay as short entries)
 - [x] NomiCam (approved by the owner, 2026-12-25)
-- [ ] Finnair (public information only)
+- [x] Finnair: a longer home page entry instead of a story page (2026-12-25). A story can come later, if more
+  becomes public
 - [x] Get a Room! (approved by the owner, 2026-12-25)
 - [x] Flight randomizer (short story, approved by the owner, 2026-12-25)
+- [ ] Update the owner's LinkedIn profile from the finished stories
 
 ## Phase 6: Live flights (after launch)
 - [ ] `/api/flights` with OpenSky + cache, and its widget

@@ -13,6 +13,7 @@ const experience = defineCollection({
     airport: z.string().length(3),
     /** Newest first. */
     roles: z.array(z.object({ title: z.string(), start: month, end: month.optional() })).min(1),
+    /** Each line is a paragraph. In a folded YAML string (>-), separate them with an empty line. */
     summary: z.string(),
     stack: z.array(z.string()).default([]),
     /** Client projects within the job. */

@@ -22,8 +22,9 @@ Career facts come from [`meta/content.md`](meta/content.md). Do not invent or em
 - **No airline branding.** The owner works at Finnair, but the site is a personal site with a generic
   aviation theme. Do not use any airline's logo, colours, fonts, livery or brand language. Mentioning the
   employer by name in the experience section is fine.
-- **Public information only.** Describe the owner's work only as their public LinkedIn profile does. Do not
-  add internal details about any employer's systems.
+- **Public information only.** Describe the owner's work only as their public LinkedIn profile does, or as
+  the owner has approved in `meta/content.md`. Do not add internal details about any employer's systems, team
+  structure or unreleased features.
 - **SEO and accessibility come first.** Every piece of content must exist as real HTML in the static build.
   Animations add to the content and never replace it. Respect `prefers-reduced-motion`.
 - **Branches deploy:** `main` deploys to staging (`staging.jontzi.com`), and `prod` deploys to production

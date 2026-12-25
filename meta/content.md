@@ -40,6 +40,13 @@ AWS."*
 - Part of the payments team responsible for the digital checkout process at Finnair. The work focuses on
   the functionality and reliability of the Finnair payment page and the background processes related to
   airline payments.
+- **From the owner, approved for the site (2026-12-25):** works on the customer-facing side, both frontend and backend:
+  handling payments and notifying the shop of the purchase. Specialised in wallets: rolled out a new version of
+  Apple Pay and implemented Google Pay as a new method on the website. TypeScript, React, AWS Lambda and other AWS
+  tools, Playwright, small amounts of Java.
+  - Surprised by, and enjoys, how complex payments are. Likes working on the company's own product after consulting.
+  - An avgeek: the interest in aviation strongly influenced applying, and working inside an airline is a dream come true.
+  - Do not add team structure, unreleased features or launch dates.
 
 ### Vincit: Software Developer
 - **Dates:** March 2022 – January 2026 · Tampere Metropolitan Area
