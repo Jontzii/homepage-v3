@@ -1,0 +1,8 @@
+.astro/
+.cloudflare/
+.wrangler/
+dist/
+pnpm-lock.yaml
+worker-configuration.d.ts
+# Hand-wrapped project docs
+*.md

@@ -147,3 +147,8 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Cloudflare build output, local state and secrets
+.cloudflare/
+.wrangler/
+.dev.vars*

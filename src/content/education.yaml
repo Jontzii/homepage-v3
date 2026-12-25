@@ -1,0 +1,14 @@
+- id: msc
+  school: Tampere University
+  degree: Master of Science (Technology)
+  field: Software Engineering
+  start: '2021-08'
+  end: '2024-05'
+  details: 'Thesis: a comparison of cloud platforms for hosting microservices.'
+
+- id: bsc
+  school: Tampere University
+  degree: Bachelor of Science
+  field: Computer Science
+  start: '2018-08'
+  end: '2022-09'

@@ -1,0 +1,56 @@
+- id: finnair
+  company: Finnair
+  location: Helsinki
+  roles:
+    - { title: Software Engineer, start: '2026-02' }
+  summary: >-
+    Part of the payments team responsible for the digital checkout process. The work focuses on the
+    functionality and reliability of the payment page and the background processes related to
+    airline payments.
+
+- id: vincit
+  company: Vincit
+  location: Tampere
+  roles:
+    - { title: Software Developer, start: '2022-03', end: '2026-01' }
+  summary: Full-stack development in client projects, from public transport to e-commerce.
+  engagements:
+    - name: JORE4 for HSL
+      summary: >-
+        Built the frontend and backends of the new public transport registry, and also worked on its
+        infrastructure.
+      stack: [React, Spring Boot, Hasura]
+      url: https://github.com/HSLdevcom/jore4
+    - name: Lapland Hotels & Safaris
+      summary: >-
+        Built a completely new hotel website with a custom booking engine, and a new website for
+        booking experiences.
+      stack: [.NET, Next.js, Storyblok, Entity Framework, PostgreSQL, Azure]
+      url: https://www.vincit.com/grandone-lapland-safaris
+    - name: E-sports client
+      summary: >-
+        Planned, researched and helped build a proof-of-concept bot that used e-sports data feeds
+        and the Twitch APIs.
+      stack: [Python, TypeScript, AWS]
+    - name: Internal payroll software
+      summary: >-
+        Maintained and developed the software that calculates bonuses, with integrations to several
+        other systems.
+      stack: [React, Express.js, TypeScript, AWS]
+    - name: Energy-sector contractor
+      summary: >-
+        Worked on the reporting of a customer information system used by many of Finland's largest
+        energy companies, and built a new reporting microservice.
+      stack: [.NET, React, Entity Framework, Azure]
+
+- id: nomicam
+  company: NomiCam
+  location: Tampere
+  roles:
+    - { title: Software Developer, start: '2020-09', end: '2022-02' }
+    - { title: Junior Software Developer, start: '2019-09', end: '2020-08' }
+    - { title: Software Developer Trainee, start: '2019-05', end: '2019-08' }
+  summary: >-
+    Maintained the company's MIP software and its plugins, built a continuous delivery pipeline from
+    scratch, and co-wrote the frontend and backend of NomiCam Dynamic.
+  stack: [C#, .NET Core, React, Python, Flask, Docker, Azure Pipelines]

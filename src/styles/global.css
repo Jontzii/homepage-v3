@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+/* Provisional tokens. The palette, type and spacing are finalised in phase 2. */
+@theme {
+  --color-night: #0b0e14;
+  --color-panel: #141924;
+  --color-line: #2a3040;
+  --color-ink: #e8ebf2;
+  --color-muted: #a3abbd;
+  --color-amber: #ffc233;
+  --color-cyan: #5fd4f4;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-b612-mono);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    @apply bg-night font-sans text-ink;
+  }
+
+  a {
+    @apply text-cyan underline underline-offset-4;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-cyan;
+  }
+}

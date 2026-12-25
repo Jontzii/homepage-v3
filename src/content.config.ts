@@ -1,0 +1,66 @@
+import { defineCollection } from 'astro:content';
+import { file } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use a quoted "YYYY-MM"');
+
+const experience = defineCollection({
+  loader: file('src/content/experience.yaml'),
+  schema: z.object({
+    company: z.string(),
+    location: z.string(),
+    /** Newest first. */
+    roles: z.array(z.object({ title: z.string(), start: month, end: month.optional() })).min(1),
+    summary: z.string(),
+    stack: z.array(z.string()).default([]),
+    /** Client projects within the job. */
+    engagements: z
+      .array(
+        z.object({
+          name: z.string(),
+          summary: z.string(),
+          stack: z.array(z.string()),
+          url: z.url().optional(),
+        }),
+      )
+      .default([]),
+  }),
+});
+
+const projects = defineCollection({
+  loader: file('src/content/projects.yaml'),
+  schema: z.object({
+    name: z.string(),
+    order: z.number(),
+    status: z.enum(['active', 'retired']),
+    summary: z.string(),
+    stack: z.array(z.string()),
+    url: z.url().optional(),
+    repo: z.url().optional(),
+  }),
+});
+
+const education = defineCollection({
+  loader: file('src/content/education.yaml'),
+  schema: z.object({
+    school: z.string(),
+    degree: z.string(),
+    field: z.string(),
+    start: month,
+    end: month,
+    details: z.string().optional(),
+  }),
+});
+
+const certifications = defineCollection({
+  loader: file('src/content/certifications.yaml'),
+  schema: z.object({
+    name: z.string(),
+    issuer: z.string(),
+    date: month,
+    credentialId: z.string(),
+    url: z.url(),
+  }),
+});
+
+export const collections = { experience, projects, education, certifications };

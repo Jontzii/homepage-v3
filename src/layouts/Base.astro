@@ -1,0 +1,29 @@
+---
+import type { ComponentProps } from 'astro/types';
+import { Font } from 'astro:assets';
+import Head from '../components/seo/Head.astro';
+import '../styles/global.css';
+
+type Props = ComponentProps<typeof Head>;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0e14" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-b612-mono" />
+    <Font cssVariable="--font-inter" />
+    <Head {...Astro.props} />
+  </head>
+  <body>
+    <a href="#main" class="bg-panel sr-only p-3 focus:not-sr-only focus:absolute">
+      Skip to content
+    </a>
+    <main id="main" class="mx-auto max-w-3xl px-6 py-16">
+      <slot />
+    </main>
+  </body>
+</html>

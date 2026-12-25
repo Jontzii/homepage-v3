@@ -4,6 +4,9 @@ Source: the owner's LinkedIn profile export (PDF), read on 2026-12-22, plus v2's
 the side projects. This file is the source of truth until the data moves into `src/content/`. After that,
 keep this file as a short pointer, or remove the duplicated facts.
 
+**Status (2026-12-25):** the text shown on the site now lives in `src/content/*.yaml`. This file keeps the
+longer source facts, for the stories. When a fact changes, update both.
+
 Do not add claims that are not here. Ask the owner instead.
 
 ## Identity

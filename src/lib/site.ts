@@ -1,0 +1,19 @@
+export const person = {
+  name: 'Joonas Hiltunen',
+  jobTitle: 'Software Engineer',
+  employer: 'Finnair',
+  location: 'Helsinki, Finland',
+  github: 'https://github.com/Jontzii',
+  linkedin: 'https://www.linkedin.com/in/joohiltunen/',
+} as const;
+
+export const isStaging = import.meta.env.MODE === 'staging';
+
+/** "2022-03" → "Mar 2022" */
+export function formatMonth(month: string): string {
+  return new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-GB', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}

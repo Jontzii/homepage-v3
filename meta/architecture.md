@@ -1,21 +1,22 @@
 # Architecture
 
-Status: **planned**. No code exists yet. Update this file as the implementation becomes real, and mark
-planned parts that are now built.
+Status: **foundation built** (2026-12-25). The page is a plain version that proves the content pipeline.
+Nothing is deployed yet. Parts that do not exist yet are marked as planned.
 
 ## Stack
 
 | Layer | Choice | Why |
 |---|---|---|
 | Framework | **Astro** (latest stable) | Content-focused. Ships no JS by default. Static output is ideal for SEO. Islands for interactive parts. |
-| Language | TypeScript (strict) | |
+| Language | TypeScript 6 (strict) | Not 7: `@astrojs/check` and typescript-eslint did not support it on 2026-12-25. |
+| Package manager | pnpm, pinned in `package.json` | `.npmrc` pins the public npm registry, so a global config cannot redirect it. |
 | Styling | Tailwind CSS v4 | The owner used it in v2. CSS-first config in `@theme`. |
 | Interactive islands | Plain TS or web components by default. React only when a component really needs it. | Keep the JS small. The split-flap board can be a small custom element. |
 | Content | Astro content collections (`src/content/`) with Zod schemas | One typed source for the page, the terminal and an optional CV. |
 | Hosting | **Cloudflare Workers** with static assets, through the `@astrojs/cloudflare` adapter | The owner's choice. Static pages are served as assets. A few routes run on demand. |
 | Edge storage | Workers KV (or the Cache API) for caching flight data | Only if the live-flights feature is built. |
-| Tooling | ESLint, Prettier (with the Tailwind plugin), `astro check`, wrangler | Same QA gates as v2. |
-| CI/CD | GitHub Actions: lint, format check, type check, build, deploy. `main` → staging, `prod` → production. | See "Environments and deployment". |
+| Tooling | ESLint, Prettier (with the Tailwind plugin), `astro check`, Cloudflare's `cf` CLI | Same QA gates as v2. |
+| CI/CD | GitHub Actions for checks: lint, format, types, build. Cloudflare Workers Builds deploys: `main` → staging, `prod` → production. | See "Environments and deployment". |
 | Analytics | Cloudflare Web Analytics (no cookies) | The owner's choice. No other tracking. |
 
 ## Rendering model
@@ -27,36 +28,37 @@ planned parts that are now built.
 - The page loads live widgets on the client after load, or as Astro server islands. A widget that fails
   shows a quiet fallback and never breaks the page.
 
-Check how the runtime is exposed (`Astro.locals.runtime`, `cf`, `env` bindings) in the current
-`@astrojs/cloudflare` docs. It has changed between adapter versions.
+With adapter v15, read the `cf` object from `Astro.request.cf` and bindings from
+`import { env } from 'cloudflare:workers'`. `Astro.locals.runtime` no longer exists.
 
-## Planned project layout
+## Project layout
 
 ```
 homepage-v3/
 ├── AGENTS.md / CLAUDE.md     # entry point for agents
 ├── meta/                     # project memory (this folder)
-├── astro.config.mjs
-├── wrangler.jsonc            # Worker name, assets, KV bindings, routes/custom domain
-├── public/                   # robots.txt, favicons, static OG fallback
+├── astro.config.mjs          # site URL, adapter, sitemap, fonts
+├── cloudflare.config.ts      # Worker name, domains and assets per environment
+├── .github/workflows/ci.yml  # QA and build, no deploy
+├── public/                   # favicon, _headers
 └── src/
-    ├── content/              # content collections: experience, work, projects, education, certifications
+    ├── assets/               # images processed at build time
+    ├── content/              # YAML: experience, projects, education, certifications
     ├── content.config.ts     # Zod schemas
     ├── components/
-    │   ├── board/            # split-flap departures board
-    │   ├── flightpath/       # experience timeline
-    │   ├── boardingpass/     # project cards
-    │   ├── edge/             # live widgets (colo badge, flights)
-    │   └── seo/              # <Head>, JSON-LD
-    ├── layouts/
+    │   ├── seo/Head.astro    # title, meta, canonical, Open Graph, JSON-LD
+    │   ├── board/            # planned: split-flap departures board
+    │   ├── flightpath/       # planned: experience timeline
+    │   └── boardingpass/     # planned: project cards
+    ├── layouts/Base.astro
+    ├── lib/site.ts           # identity, links, environment flag
     ├── pages/
     │   ├── index.astro
-    │   ├── work/[slug].astro
-    │   ├── projects/[slug].astro
-    │   ├── live.astro        # after launch
     │   ├── 404.astro
-    │   └── api/              # on-demand Worker routes
-    └── styles/global.css     # Tailwind v4 @theme tokens
+    │   ├── robots.txt.ts     # differs per environment
+    │   ├── api/              # planned: on-demand Worker routes
+    │   ├── work/[slug].astro, projects/[slug].astro, live.astro   # planned, after launch
+    └── styles/global.css     # Tailwind v4 @theme tokens (provisional)
 ```
 
 ### Subpages
@@ -124,12 +126,14 @@ Two permanent environments, one per branch:
 
 - **Flow:** work goes to `main` and is checked on staging. To release, merge `main` into `prod`. Do not
   commit directly to `prod`.
-- **Workers setup:** one `wrangler.jsonc` with two environments (top level = production,
-  `env.staging` = staging), so each environment is a separate Worker with its own routes, vars, secrets
-  and KV namespaces. Pass the environment name to the build as a var (for example `SITE_ENV`).
-- **CI/CD:** GitHub Actions. A push to `main` runs QA, builds and runs `wrangler deploy --env staging`.
-  A push to `prod` runs QA, builds and runs `wrangler deploy`. The Cloudflare API token and account ID are
-  GitHub secrets. (Cloudflare Workers Builds, its Git integration, is an alternative. Pick one, not both.)
+- **Workers setup:** `cloudflare.config.ts` returns a separate Worker per mode: `homepage-v3-staging` for
+  `--mode staging` and `homepage-v3` otherwise. The environment is fixed at **build** time, so build once per
+  environment. In code, use `isStaging` from `src/lib/site.ts`.
+- **Production has no domain in the config until launch**, because attaching one replaces v2.
+- **Deployment:** Cloudflare's Git integration (Workers Builds), which the owner set up in the Cloudflare
+  dashboard. Agents do not deploy, and GitHub Actions has no deploy step or Cloudflare secrets.
+- **CI:** GitHub Actions runs QA, a build and a deploy dry run on pull requests and on pushes to `main` and
+  `prod`.
 - **Canonical domain (SEO):** production serves the content on **one** canonical host. The other
   production domains 301-redirect to it, keeping the path, through Cloudflare redirect rules or the
   Worker. The canonical host is **`https://joonashiltunen.fi`** (confirmed by the owner on 2026-12-22,
@@ -141,7 +145,8 @@ Two permanent environments, one per branch:
 - **DNS:** all three zones (`jontzi.com`, `joonashiltunen.fi`, `joonashiltunen.com`) are already on
   Cloudflare. Other subdomains under `jontzi.com` (for example `staging.`) are separate from these
   redirects. Scope the redirect rules to the apex and `www` hosts only.
-- **Staging must not be indexed:** send `X-Robots-Tag: noindex, nofollow` on every staging response,
+- **Staging must not be indexed:** send `X-Robots-Tag: noindex, nofollow` on every staging response
+  (`public/_headers` does it for static files, but Worker routes must set it themselves),
   serve a `robots.txt` that disallows everything, and add no sitemap. Base canonical tags and the sitemap
   on the production canonical URL, never the staging host. If needed, put Cloudflare Access in front of
   staging later.
@@ -160,5 +165,5 @@ Two permanent environments, one per branch:
 
 ### Secrets
 
-Do not commit secrets. Use `wrangler secret put [--env staging]` for OpenSky credentials and `.dev.vars`
+Do not commit secrets. Upload OpenSky credentials with `cf deploy --secrets-file <file>` and use `.dev.vars`
 locally (git-ignored).

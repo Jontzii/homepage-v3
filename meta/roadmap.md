@@ -6,15 +6,19 @@
 - [x] Create `meta/` and `AGENTS.md`
 
 ## Phase 1: Foundation
-- [ ] Scaffold Astro + TypeScript + Tailwind v4 + the `@astrojs/cloudflare` adapter
-- [ ] `wrangler.jsonc` with `production` and `staging` environments
-- [ ] Staging Worker on `staging.jontzi.com`, `noindex` header and a disallow-all robots.txt
-- [ ] ESLint, Prettier, `astro check`, GitHub Actions CI
-- [ ] GitHub Actions deploy: `main` → staging, `prod` → production (Cloudflare token in GitHub secrets)
+- [x] Scaffold Astro + TypeScript + Tailwind v4 + the `@astrojs/cloudflare` adapter
+- [x] `cloudflare.config.ts` with `production` and `staging` modes
+- [ ] Staging Worker on `staging.jontzi.com` (configured with a `noindex` header and a disallow-all
+  robots.txt, not deployed yet). After the first deploy, confirm that the `X-Robots-Tag` header is sent: it
+  could not be verified locally.
+- [x] ESLint, Prettier, `astro check`, GitHub Actions CI (the workflow has not run yet)
+- [ ] Set the build and deploy commands in the Cloudflare dashboard, before the first push. The Worker names
+  match (`homepage-v3-staging` and `homepage-v3`, confirmed by the owner on 2026-12-25). Domains are not
+  configured there yet.
 - [ ] Create the `prod` branch (protected, changes only by merging from `main`)
 - [ ] Cloudflare Web Analytics (no cookies)
-- [ ] Content collections and schemas, filled from `meta/content.md`
-- [ ] Base layout, SEO head component, JSON-LD, sitemap, robots.txt
+- [x] Content collections and schemas, filled from `meta/content.md`
+- [x] Base layout, SEO head component, JSON-LD, sitemap, robots.txt
 
 ## Phase 2: Core sections (static, before any animation)
 - [ ] Hero / departures board (static text)
@@ -35,7 +39,7 @@
 - [ ] Lighthouse 100 pass
 
 ## Phase 4: Launch
-- [ ] Production custom domains on the Worker: `jontzi.com`, `joonashiltunen.fi`, `joonashiltunen.com`
+- [ ] Production custom domains in `cloudflare.config.ts`: `jontzi.com`, `joonashiltunen.fi`, `joonashiltunen.com`
 - [ ] 301 redirects to `joonashiltunen.fi` from `www.joonashiltunen.fi`, `jontzi.com`, `www.jontzi.com`,
   `joonashiltunen.com` and `www.joonashiltunen.com`
 - [ ] Switch the DNS records from Vercel to the Worker (the zones are already on Cloudflare)
@@ -63,7 +67,9 @@ get the owner's approval. Do not start these before the home page is in producti
 - [ ] Finnish-language version? (not discussed yet)
 
 ## Open questions
-- Final colour palette and fonts.
+- Final colour palette and fonts. The current ones are provisional (B612 Mono and Inter).
+- Get a Room!: the v2 links were dead on 2026-12-25 (the site does not respond, and the GitHub repo returns
+  404). Is it still in use, and is there a working link?
 - Profile photo placement: a "crew ID" card in the contact section is proposed. The owner confirms it on
   staging. The photo is in `src/assets/profile.jpg` (the owner's 2026 photo, 1200 px, metadata removed).
 

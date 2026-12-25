@@ -1,0 +1,146 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatMonth, person } from '../lib/site';
+
+// Plain version that proves the content pipeline. Phase 2 replaces it with the designed sections.
+const start = (job: { data: { roles: { start: string }[] } }) => job.data.roles[0]?.start ?? '';
+const experience = (await getCollection('experience')).sort((a, b) =>
+  start(b).localeCompare(start(a)),
+);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const education = (await getCollection('education')).sort((a, b) =>
+  b.data.start.localeCompare(a.data.start),
+);
+const certifications = await getCollection('certifications');
+
+const headline = `${person.jobTitle} at ${person.employer}`;
+const description = `${person.name} is a software engineer in Helsinki, working on airline payments at ${person.employer}.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  jobTitle: person.jobTitle,
+  url: Astro.site?.href,
+  worksFor: { '@type': 'Organization', name: person.employer },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Tampere University' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Helsinki', addressCountry: 'FI' },
+  sameAs: [person.github, person.linkedin],
+};
+const h2 = 'text-amber mb-6 font-mono text-xl font-bold';
+---
+
+<Base title={`${person.name} | ${headline}`} description={description} jsonLd={jsonLd}>
+  <div class="space-y-16">
+    <header>
+      <h1 class="font-mono text-4xl font-bold">{person.name}</h1>
+      <p class="text-muted mt-3 text-lg">{headline}</p>
+    </header>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" class={h2}>
+        Experience
+      </h2>
+      <div class="space-y-10">
+        {experience.map(({ data }) => (
+          <article>
+            <h3 class="text-lg font-bold">
+              {data.company}, {data.location}
+            </h3>
+            <ul class="text-muted font-mono text-sm">
+              {data.roles.map((role) => (
+                <li>
+                  {role.title}, {formatMonth(role.start)} –{' '}
+                  {role.end ? formatMonth(role.end) : 'present'}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-3">{data.summary}</p>
+            {data.stack.length > 0 && <p class="text-muted text-sm">{data.stack.join(' · ')}</p>}
+            {data.engagements.length > 0 && (
+              <ul class="mt-4 space-y-4">
+                {data.engagements.map((item) => (
+                  <li>
+                    <h4 class="font-bold">
+                      {item.url ? <a href={item.url}>{item.name}</a> : item.name}
+                    </h4>
+                    <p>{item.summary}</p>
+                    <p class="text-muted text-sm">{item.stack.join(' · ')}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class={h2}>
+        Projects
+      </h2>
+      <div class="space-y-6">
+        {projects.map(({ data }) => (
+          <article>
+            <h3 class="font-bold">
+              {data.name}
+              {data.status === 'retired' && ' (retired)'}
+            </h3>
+            <p>{data.summary}</p>
+            <p class="text-muted text-sm">{data.stack.join(' · ')}</p>
+            {data.url && <a href={data.url}>Visit {data.name}</a>}
+            {data.repo && <a href={data.repo}>{data.name} on GitHub</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title" class={h2}>
+        Education and certifications
+      </h2>
+      <ul class="space-y-4">
+        {education.map(({ data }) => (
+          <li>
+            <p class="font-bold">
+              {data.degree}, {data.field}
+            </p>
+            <p class="text-muted text-sm">
+              {data.school}, {formatMonth(data.start)} – {formatMonth(data.end)}
+            </p>
+            {data.details && <p>{data.details}</p>}
+          </li>
+        ))}
+        {certifications.map(({ data }) => (
+          <li>
+            <p class="font-bold">
+              <a href={data.url}>{data.name}</a>
+            </p>
+            <p class="text-muted text-sm">
+              {data.issuer}, {formatMonth(data.date)}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class={h2}>
+        Contact
+      </h2>
+      <ul class="flex gap-6">
+        <li>
+          <a href={person.linkedin} rel="me">
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href={person.github} rel="me">
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

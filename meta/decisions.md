@@ -70,3 +70,13 @@ Newest entries go at the bottom. Format: date, decision, reason, alternatives co
   prototype convinces the owner.
 - **Reason:** live flights add an external API, credentials and caching. The flight path may not work out
   visually, so the launch must not depend on it.
+
+## 2026-12-25: Cloudflare's `cf` CLI and `cloudflare.config.ts` instead of wrangler
+- **Reason:** `@astrojs/cloudflare` v15 dropped wrangler configuration. This replaces the planned
+  `wrangler.jsonc`.
+- **Alternative:** staying on adapter v14 with wrangler, which would mean migrating later.
+
+## 2026-12-25: Cloudflare deploys, not GitHub Actions
+- Deployments run through the setup in the Cloudflare dashboard (its Git integration). GitHub Actions only
+  runs checks. Agents do not deploy.
+- **Reason:** the owner's choice. It was already set up, and two deploy paths would conflict.
