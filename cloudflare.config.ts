@@ -7,9 +7,8 @@ export default defineConfig(({ mode }) => {
     worker: {
       name: isStaging ? 'homepage-v3-staging' : 'homepage-v3',
       compatibilityDate: '2026-12-01',
-      // Production has no domain until launch: v2 still serves joonashiltunen.fi, and
-      // attaching the domain here would replace it. See phase 4 in meta/roadmap.md.
-      domains: isStaging ? ['staging.jontzi.com'] : [],
+      // The other production domains redirect here with Cloudflare redirect rules, not in the Worker.
+      domains: [isStaging ? 'staging.jontzi.com' : 'joonashiltunen.fi'],
       workersDev: false,
       previewUrls: false,
       assets: { notFoundHandling: '404-page', runWorkerFirst: ['/api/*'] },

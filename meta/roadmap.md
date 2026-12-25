@@ -8,14 +8,15 @@
 ## Phase 1: Foundation
 - [x] Scaffold Astro + TypeScript + Tailwind v4 + the `@astrojs/cloudflare` adapter
 - [x] `cloudflare.config.ts` with `production` and `staging` modes
-- [ ] Staging Worker on `staging.jontzi.com` (configured with a `noindex` header and a disallow-all
-  robots.txt, not deployed yet). After the first deploy, confirm that the `X-Robots-Tag` header is sent: it
-  could not be verified locally.
+- [x] Staging Worker on `staging.jontzi.com`, live since 2026-12-25 and protected by Cloudflare Access. The
+  `X-Robots-Tag` header is not confirmed there, because Access blocks unauthenticated checks
 - [x] ESLint, Prettier, `astro check`, GitHub Actions CI (the workflow has not run yet)
-- [ ] Set the build and deploy commands in the Cloudflare dashboard, before the first push. The Worker names
-  match (`homepage-v3-staging` and `homepage-v3`, confirmed by the owner on 2026-12-25). Domains are not
-  configured there yet.
-- [ ] Create the `prod` branch (protected, changes only by merging from `main`)
+- [x] Workers Builds for staging: branch `main`, build `pnpm build:staging`, deploy `pnpm cf deploy --prebuilt`,
+  preview builds off
+- [ ] Workers Builds for production (`homepage-v3`): branch `prod`, build `pnpm build`, same deploy command,
+  preview builds off
+- [x] Create the `prod` branch
+- [ ] Protect the `prod` branch (changes only by merging from `main`)
 - [ ] Cloudflare Web Analytics (no cookies)
 - [x] Content collections and schemas, filled from `meta/content.md`
 - [x] Base layout, SEO head component, JSON-LD, sitemap, robots.txt
@@ -39,10 +40,12 @@
   live site.
 
 ## Phase 4: Launch
-- [ ] Production custom domains in `cloudflare.config.ts`: `jontzi.com`, `joonashiltunen.fi`, `joonashiltunen.com`
+- [x] Production custom domain in `cloudflare.config.ts`: `joonashiltunen.fi` only
 - [ ] 301 redirects to `joonashiltunen.fi` from `www.joonashiltunen.fi`, `jontzi.com`, `www.jontzi.com`,
   `joonashiltunen.com` and `www.joonashiltunen.com`
-- [ ] Switch the DNS records from Vercel to the Worker (the zones are already on Cloudflare)
+- [ ] Switch the DNS records from Vercel to the Worker (the zones are already on Cloudflare). Rollback: remove the
+  Worker's domain and add back `A joonashiltunen.fi 216.198.79.1` (DNS only). Never touch the MX records: all
+  three domains use Google mail
 - [x] Redirect v2's `/resume.pdf` to the home page and `/sitemap.xml` to the new sitemap (`public/_redirects`)
 - [x] Favicon: a split-flap "J" tile (sources in `scripts/favicon/`)
 - [ ] `www.joonashiltunen.fi` did not respond on 2026-12-25. It needs a DNS record and a redirect

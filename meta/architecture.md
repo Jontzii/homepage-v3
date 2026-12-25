@@ -1,7 +1,8 @@
 # Architecture
 
 Status: **foundation built** (2026-12-25). The static home page is built. The only client JavaScript is the board animation
-and the edge badge. Nothing is deployed yet. Parts that do not exist yet are marked as planned.
+and the edge badge. It is live on
+staging. Production still serves v2. Parts that do not exist yet are marked as planned.
 
 ## Stack
 
@@ -137,7 +138,8 @@ Two permanent environments, one per branch:
 - **Workers setup:** `cloudflare.config.ts` returns a separate Worker per mode: `homepage-v3-staging` for
   `--mode staging` and `homepage-v3` otherwise. The environment is fixed at **build** time, so build once per
   environment. In code, use `isStaging` from `src/lib/site.ts`.
-- **Production has no domain in the config until launch**, because attaching one replaces v2.
+- Only `joonashiltunen.fi` is attached to the production Worker. The other domains are redirect rules in their
+  own Cloudflare zones.
 - **Deployment:** Cloudflare's Git integration (Workers Builds), which the owner set up in the Cloudflare
   dashboard. Agents do not deploy, and GitHub Actions has no deploy step or Cloudflare secrets.
 - **CI:** GitHub Actions runs QA, a build and a deploy dry run on pull requests and on pushes to `main` and
