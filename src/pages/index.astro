@@ -9,7 +9,7 @@ import CrewCard from '../components/contact/CrewCard.astro';
 import Timeline from '../components/flightpath/Timeline.astro';
 import Logbook from '../components/logbook/Logbook.astro';
 import Base from '../layouts/Base.astro';
-import { homeUpdated } from '../lib/dates';
+import { homeUpdated, toDateTime } from '../lib/dates';
 import { person } from '../lib/site';
 
 const start = (job: CollectionEntry<'experience'>) => job.data.roles[0]?.start ?? '';
@@ -50,7 +50,7 @@ const jsonLd = {
       description,
       inLanguage: 'en',
       isPartOf: { '@id': `${siteUrl}#website` },
-      dateModified: homeUpdated,
+      dateModified: toDateTime(homeUpdated),
       mainEntity: { '@id': personId },
     },
     {

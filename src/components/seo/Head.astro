@@ -1,4 +1,5 @@
 ---
+import { toDateTime } from '../../lib/dates';
 import { isStaging } from '../../lib/site';
 
 interface Props {
@@ -35,8 +36,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={image.alt} />
-{article && <meta property="article:published_time" content={article.published} />}
-{article?.updated && <meta property="article:modified_time" content={article.updated} />}
+{article && <meta property="article:published_time" content={toDateTime(article.published)} />}
+{article?.updated && (
+  <meta property="article:modified_time" content={toDateTime(article.updated)} />
+)}
 <meta name="twitter:card" content="summary_large_image" />
 
 {jsonLd && (
