@@ -10,7 +10,8 @@ longer source facts, for the stories. When a fact changes, update both.
 Do not add claims that are not here. Ask the owner instead.
 
 ## Identity
-- **Name:** Joonas Hiltunen (also known online as "Jontzi")
+- **Name:** Joonas Hiltunen (also known online as "Jontzi" and "Jontzii"; owner, 2026-12-31). Both are in the
+  JSON-LD `alternateName`. The Crew ID card shows "Call sign: Jontzii".
 - **Headline:** Software Engineer at Finnair
 - **Location:** Helsinki, Uusimaa, Finland
 - **Languages:** Finnish, English

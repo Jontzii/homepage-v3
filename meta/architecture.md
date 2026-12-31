@@ -84,8 +84,8 @@ homepage-v3/
 
 - Static HTML for all content, semantic landmarks, one `<h1>`, and logical heading order.
 - `<title>`, meta description and canonical URL on every page. `lang="en"`.
-- JSON-LD on the home page: `WebSite`, `ProfilePage` and `Person` (with photo, nickname, employer, degrees and
-  certificate, topics and `sameAs` links). On stories: `Article` and `BreadcrumbList`.
+- JSON-LD on the home page: `WebSite`, `ProfilePage` and `Person` (with photo, both nicknames, employer, degrees
+  and certificate, topics and `sameAs` links). On stories: `Article` and `BreadcrumbList`.
 - Stories need `seoTitle`, `published` and `shareImage` in their frontmatter. `seoTitle` is for search results and
   shared links, and the heading stays `name`. Set `updated` when a story's content changes.
 - Content dates are set by hand, never at build time: `homeUpdated` in `src/lib/dates.ts` for the home page, and

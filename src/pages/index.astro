@@ -57,7 +57,7 @@ const jsonLd = {
       '@type': 'Person',
       '@id': personId,
       name: person.name,
-      alternateName: person.nickname,
+      alternateName: person.nicknames,
       url: siteUrl,
       image: new URL(photo.src, Astro.site).href,
       jobTitle: person.jobTitle,
