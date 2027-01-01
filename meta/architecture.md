@@ -153,7 +153,7 @@ Two permanent environments, one per branch:
 | `prod` | **production** | `jontzi.com`, `joonashiltunen.fi`, `joonashiltunen.com` |
 
 - **Flow:** work goes to `main` and is checked on staging. To release, the owner runs
-  `./scripts/release-prod.sh`, which fast-forwards `origin/prod` to `origin/main` after a confirmation. Do not use
+  `./scripts/release-prod.sh`, which fast-forwards `origin/prod` to `origin/main` after a confirmation (`-y` skips it). Do not use
   pull requests for releases (GitHub cannot fast-forward them), and do not commit directly to `prod`.
 - **Workers setup:** `cloudflare.config.ts` returns a separate Worker per mode: `homepage-v3-staging` for
   `--mode staging` and `homepage-v3` otherwise. The environment is fixed at **build** time, so build once per
