@@ -8,6 +8,10 @@ import { person } from '../lib/site';
 import '../styles/global.css';
 
 type Props = ComponentProps<typeof Head>;
+
+const firstYear = 2026;
+const buildYear = new Date().getUTCFullYear();
+const copyrightYears = buildYear > firstYear ? `${firstYear}–${buildYear}` : firstYear;
 ---
 
 <!doctype html>
@@ -36,7 +40,7 @@ type Props = ComponentProps<typeof Head>;
     <footer class="border-line text-muted border-t">
       <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-x-8 gap-y-2 px-4 py-8 text-sm sm:px-6">
         <p>
-          {person.name}, {person.location}
+          © {copyrightYears} {person.name}, {person.location}
         </p>
         <EdgeBadge />
       </div>

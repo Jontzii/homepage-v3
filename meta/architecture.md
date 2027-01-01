@@ -90,6 +90,8 @@ homepage-v3/
   shared links, and the heading stays `name`. Set `updated` when a story's content changes.
 - Content dates are set by hand, never at build time: `homeUpdated` in `src/lib/dates.ts` for the home page, and
   the frontmatter for stories. They feed the JSON-LD and the sitemap's `lastmod`.
+- The footer's copyright years are the exception: the end year is the build year, so it moves on with the first
+  deployment of a new year.
 - `@astrojs/sitemap` and `robots.txt`.
 - Open Graph and Twitter cards. The share images are static files: `public/og.png` for the home page and
   `src/assets/share/<story>.png` for each story. The source of all of them is `scripts/og-image.html`, which says
